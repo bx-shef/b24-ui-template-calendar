@@ -15,6 +15,7 @@ const meetings = ref<Meeting[]>([
 ])
 const week = ref('2026-11-23')
 const list = ref(false)
+const formOpen = ref(false)
 const editing = ref<number>()
 const title = ref('')
 const date = ref(week.value)
@@ -33,6 +34,7 @@ const ordered = computed(() =>
 )
 
 function edit(item: Meeting) {
+  formOpen.value = true
   editing.value = item.id
   title.value = item.title
   date.value = item.date
@@ -40,10 +42,17 @@ function edit(item: Meeting) {
 }
 
 function reset() {
+  formOpen.value = false
   editing.value = undefined
   title.value = ''
   date.value = week.value
   time.value = '10:00'
+}
+
+function jumpTo(day: string, showWeek = true) {
+  if (!day) return
+  week.value = shift(day, -((new Date(day + 'T12:00:00Z').getUTCDay() + 6) % 7))
+  if (showWeek) list.value = false
 }
 
 function save() {
@@ -55,7 +64,7 @@ function save() {
     time: time.value
   }
   meetings.value = [...meetings.value.filter((item) => item.id !== meeting.id), meeting]
-  week.value = shift(meeting.date, -((new Date(meeting.date + 'T12:00:00Z').getUTCDay() + 6) % 7))
+  jumpTo(meeting.date, false)
   reset()
 }
 
@@ -68,7 +77,20 @@ function remove() {
 <template>
   <main class="workspace">
     <aside class="workspace-aside">
-      <form class="grid justify-items-start gap-3" @submit.prevent="save">
+      <label
+        >Перейти к дате
+        <input type="date" :value="week" @change="jumpTo(($event.target as HTMLInputElement).value)"
+      ></label>
+      <B24Button
+        label="Назначить выезд"
+        @click="
+          () => {
+            reset()
+            formOpen = true
+          }
+        "
+      />
+      <form v-if="formOpen" class="grid justify-items-start gap-3" @submit.prevent="save">
         <h2 class="text-xl font-bold">{{ editing ? 'Изменить встречу' : 'Новая встреча' }}</h2>
         <label>Название <B24Input v-model="title" required /></label>
         <label>Дата <input v-model="date" type="date" required ></label>
@@ -76,8 +98,8 @@ function remove() {
         <B24Button type="submit" label="Сохранить встречу" />
         <template v-if="editing">
           <B24Button label="Отменить встречу" @click="remove" />
-          <B24Button label="Закрыть редактирование" @click="reset" />
         </template>
+        <B24Button type="button" label="Закрыть редактирование" @click="reset" />
       </form>
     </aside>
     <div class="workspace-main">
