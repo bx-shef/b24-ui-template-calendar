@@ -11,3 +11,11 @@
 ## Как работает пример?
 
 Выберите выезд в недельной сетке и измените время. Форма позволяет создать или отменить выезд. Изменения действуют в текущем сеансе страницы.
+
+## Режимы расписания
+
+- [Выезды за день](https://calendar.templates.bx-shef.by/day/2026-12-08)
+- [Загрузка бригады за неделю](https://calendar.templates.bx-shef.by/week/2026-12-08)
+- [Месяц](https://calendar.templates.bx-shef.by/month/2026-12-08)
+- [Обзор года](https://calendar.templates.bx-shef.by/year/2026-12-08)
+- [Список встреч](https://calendar.templates.bx-shef.by/list/2026-12-08)
