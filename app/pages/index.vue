@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { parseDate } from '@internationalized/date'
 
 interface Meeting {
   id: number
@@ -13,12 +14,15 @@ const meetings = ref<Meeting[]>([
   { id: 2, title: 'Монтаж шкафа · ул. Лесная', date: '2026-11-25', time: '12:30' },
   { id: 3, title: 'Приёмка кухни · ул. Мира', date: '2026-11-27', time: '15:00' }
 ])
-const week = ref('2026-11-23')
+const selectedDay = ref('2026-11-23')
+const week = computed(() =>
+  shift(selectedDay.value, -((new Date(selectedDay.value + 'T12:00:00Z').getUTCDay() + 6) % 7))
+)
 const list = ref(false)
 const formOpen = ref(false)
 const editing = ref<number>()
 const title = ref('')
-const date = ref(week.value)
+const date = ref(selectedDay.value)
 const time = ref('10:00')
 let nextId = 4
 
@@ -45,13 +49,13 @@ function reset() {
   formOpen.value = false
   editing.value = undefined
   title.value = ''
-  date.value = week.value
+  date.value = selectedDay.value
   time.value = '10:00'
 }
 
 function jumpTo(day: string, showWeek = true) {
   if (!day) return
-  week.value = shift(day, -((new Date(day + 'T12:00:00Z').getUTCDay() + 6) % 7))
+  selectedDay.value = day
   if (showWeek) list.value = false
 }
 
@@ -77,11 +81,22 @@ function remove() {
 <template>
   <main class="workspace">
     <aside class="workspace-aside">
+      <B24Calendar
+        size="xs"
+        :week-starts-on="1"
+        fixed-weeks
+        :model-value="parseDate(selectedDay)"
+        @update:model-value="(value) => value && jumpTo(value.toString())"
+      />
       <label
         >Перейти к дате
-        <input type="date" :value="week" @change="jumpTo(($event.target as HTMLInputElement).value)"
+        <input
+          type="date"
+          :value="selectedDay"
+          @change="jumpTo(($event.target as HTMLInputElement).value)"
       ></label>
       <B24Button
+        color="air-primary"
         label="Назначить выезд"
         @click="
           () => {
@@ -95,7 +110,7 @@ function remove() {
         <label>Название <B24Input v-model="title" required /></label>
         <label>Дата <input v-model="date" type="date" required ></label>
         <label>Время <input v-model="time" type="time" required ></label>
-        <B24Button type="submit" label="Сохранить встречу" />
+        <B24Button type="submit" color="air-primary" label="Сохранить встречу" />
         <template v-if="editing">
           <B24Button label="Отменить встречу" @click="remove" />
         </template>
@@ -108,8 +123,8 @@ function remove() {
         <B24Button label="Неделя" :aria-pressed="!list" @click="list = false" />
         <B24Button label="Список" :aria-pressed="list" @click="list = true" />
         <template v-if="!list">
-          <B24Button label="Предыдущая неделя" @click="week = shift(week, -7)" />
-          <B24Button label="Следующая неделя" @click="week = shift(week, 7)" />
+          <B24Button label="Предыдущая неделя" @click="jumpTo(shift(selectedDay, -7))" />
+          <B24Button label="Следующая неделя" @click="jumpTo(shift(selectedDay, 7))" />
         </template>
       </div>
       <div v-if="list" class="grid justify-items-start gap-2">

@@ -14,15 +14,16 @@
     "lint": "eslint ."
   },
   "dependencies": {
+    "@bxshefby/b24ui-nuxt": "2.18.0",
+    "@internationalized/date": "3.12.4",
     "nuxt": "4.7.0",
-    "@bxshefby/b24ui-nuxt": "2.16.1",
-    "vue": "3.5.46",
-    "tailwindcss": "4.3.5"
+    "tailwindcss": "4.3.5",
+    "vue": "3.5.46"
   },
   "devDependencies": {
-    "typescript": "6.0.3",
-    "vue-tsc": "3.3.11",
     "@nuxt/eslint-config": "1.17.0",
-    "eslint": "10.15.0"
+    "eslint": "10.15.0",
+    "typescript": "6.0.3",
+    "vue-tsc": "3.3.11"
   }
 }
