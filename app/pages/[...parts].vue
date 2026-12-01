@@ -187,6 +187,7 @@ function remove() {
     </B24DashboardSidebar>
     <B24DashboardPanel
       ><B24DashboardNavbar
+        :b24ui="{ title: 'block text-lg whitespace-normal sm:text-[length:25px]' }"
         :title="
           dayLabel(
             selectedDay,
@@ -257,7 +258,8 @@ function remove() {
             <B24Button
               v-for="item in ordered.filter((it) => it.date === day)"
               :key="item.id"
-              :label="item.time + ' · ' + item.title"
+              :aria-label="item.time + ' · ' + item.title"
+              :title="item.time + ' · ' + item.title"
               :color="
                 item.title.startsWith('Замер')
                   ? 'air-secondary-accent'
@@ -266,9 +268,13 @@ function remove() {
                     : 'air-secondary-no-accent'
               "
               class="max-w-full"
+              :b24ui="{ baseLine: 'min-w-0 max-sm:px-1' }"
               size="xs"
               @click="edit(item)"
-            />
+            >
+              <span class="sm:hidden">{{ item.time }}</span>
+              <span class="hidden min-w-0 truncate sm:inline">{{ item.time }} · {{ item.title }}</span>
+            </B24Button>
           </div>
         </div>
         <div v-else-if="view === 'list'" class="grid justify-items-start gap-2">

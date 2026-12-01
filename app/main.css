@@ -1,6 +1,12 @@
 @import 'tailwindcss';
 @import '@bxshefby/b24ui-nuxt';
 
+@layer base {
+  body {
+    color: var(--ui-color-base-1);
+  }
+}
+
 .schedule-grid {
   --line: var(--ui-color-divider-default);
   --quiet: var(--ui-color-base-60);
