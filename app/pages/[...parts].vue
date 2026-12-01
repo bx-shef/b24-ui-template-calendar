@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { parseDate } from '@internationalized/date'
+import { parseDate, today } from '@internationalized/date'
 
 definePageMeta({
   key: 'schedule',
@@ -24,8 +24,22 @@ const views = [
   { label: 'Список', value: 'list' }
 ]
 const route = useRoute()
+const demoDay = useState('schedule-day', () => today('Europe/Minsk').toString())
 const view = computed(() => route.path.split('/')[1] || 'month')
-const selectedDay = computed(() => route.path.split('/')[2] || '2026-11-23')
+const selectedDay = computed(() => route.path.split('/')[2] || demoDay.value)
+const pageTitle = computed(() =>
+  route.path === '/'
+    ? 'Расписание замеров и монтажа · Бригада'
+    : (views.find((item) => item.value === view.value)?.label ?? 'Расписание') +
+      ' · ' +
+      selectedDay.value +
+      ' · Бригада'
+)
+useSeoMeta({
+  title: () => pageTitle.value,
+  ogTitle: () => pageTitle.value,
+  robots: () => (route.path === '/' ? 'index, follow' : 'noindex, follow')
+})
 const current = computed(() => parseDate(selectedDay.value))
 const months = computed(() =>
   Array.from({ length: 12 }, (_, index) => current.value.set({ month: index + 1, day: 1 }))
@@ -36,6 +50,10 @@ const monthDays = computed(() => {
   return Array.from({ length: 42 }, (_, index) => shift(firstMonday, index))
 })
 function openView(mode: string | number, day = selectedDay.value) {
+  if (mode !== view.value)
+    document.dispatchEvent(
+      new CustomEvent('template-action', { detail: { name: 'calendar_view_change' } })
+    )
   return navigateTo('/' + mode + '/' + day)
 }
 function step(direction: number) {
@@ -61,12 +79,17 @@ interface Meeting {
 }
 
 const meetings = ref<Meeting[]>([
-  { id: 1, title: 'Замер кухни · ул. Садовая', date: '2026-11-23', time: '10:00' },
-  { id: 2, title: 'Монтаж шкафа · ул. Лесная', date: '2026-11-25', time: '12:30' },
-  { id: 3, title: 'Приёмка кухни · ул. Мира', date: '2026-11-27', time: '15:00' },
-  { id: 4, title: 'Монтаж кухни · ул. Парковая', date: '2026-12-08', time: '09:00' },
-  { id: 5, title: 'Приёмка гардеробной · ул. Центральная', date: '2026-12-08', time: '14:00' },
-  { id: 6, title: 'Доставка фасадов · ул. Южная', date: '2026-12-10', time: '11:00' }
+  { id: 1, title: 'Замер кухни · ул. Садовая', date: demoDay.value, time: '10:00' },
+  { id: 2, title: 'Монтаж шкафа · ул. Лесная', date: shift(demoDay.value, 1), time: '12:30' },
+  { id: 3, title: 'Приёмка кухни · ул. Мира', date: shift(demoDay.value, 2), time: '15:00' },
+  { id: 4, title: 'Монтаж кухни · ул. Парковая', date: shift(demoDay.value, 7), time: '09:00' },
+  {
+    id: 5,
+    title: 'Приёмка гардеробной · ул. Центральная',
+    date: shift(demoDay.value, 7),
+    time: '14:00'
+  },
+  { id: 6, title: 'Доставка фасадов · ул. Южная', date: shift(demoDay.value, 9), time: '11:00' }
 ])
 const week = computed(() =>
   shift(selectedDay.value, -((new Date(selectedDay.value + 'T12:00:00Z').getUTCDay() + 6) % 7))
@@ -77,7 +100,7 @@ const editing = ref<number>()
 const title = ref('')
 const date = ref(selectedDay.value)
 const time = ref('10:00')
-let nextId = Math.max(...meetings.value.map(meeting => meeting.id)) + 1
+let nextId = Math.max(...meetings.value.map((meeting) => meeting.id)) + 1
 
 function shift(day: string, count: number) {
   const value = new Date(day + 'T12:00:00Z')
@@ -119,6 +142,7 @@ function save() {
     time: time.value
   }
   meetings.value = [...meetings.value.filter((item) => item.id !== meeting.id), meeting]
+  document.dispatchEvent(new CustomEvent('template-action', { detail: { name: 'appointment_saved' } }))
   void jumpTo(meeting.date)
   reset()
 }
@@ -147,7 +171,7 @@ function remove() {
             type="date"
             :value="selectedDay"
             @change="jumpTo(($event.target as HTMLInputElement).value)"
-        ></label> </template
+        /></label> </template
       ><template #footer
         ><nav class="grid gap-2">
           <B24Button
@@ -156,9 +180,9 @@ function remove() {
             to="https://www.bitrix24.ru/features/company/calendar/"
           /><B24Button
             color="air-tertiary-no-accent"
-            label="Следующий пример"
-            to="https://editor.templates.bx-shef.by/"
-          /></nav
+            label="Мастерская · Заказы в производстве"
+            to="https://dashboard-vue.templates.bx-shef.by/"
+          /><TemplateTools /></nav
       ></template>
     </B24DashboardSidebar>
     <B24DashboardPanel
@@ -188,7 +212,10 @@ function remove() {
           size="sm"
           @update:model-value="(mode) => openView(mode)"
         />
-        <B24Button label="Назад" @click="step(-1)" /><B24Button label="Вперёд" @click="step(1)" />
+        <B24Button label="Сегодня" @click="jumpTo(demoDay)" /><B24Button
+          label="Назад"
+          @click="step(-1)"
+        /><B24Button label="Вперёд" @click="step(1)" />
       </B24DashboardToolbar>
       <div class="min-h-0 flex-1 overflow-auto p-2 sm:p-4">
         <div v-if="view === 'year'" class="grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-4">
@@ -201,7 +228,12 @@ function remove() {
             <B24Calendar
               size="xs"
               :placeholder="month"
-              :b24ui="{ header: 'sr-only', body: 'pt-0', cellTrigger: 'size-6 sm:size-7 mx-auto', headCell: 'text-xs' }"
+              :b24ui="{
+                header: 'sr-only',
+                body: 'pt-0',
+                cellTrigger: 'size-6 sm:size-7 mx-auto',
+                headCell: 'text-xs'
+              }"
               :week-starts-on="1"
               :month-controls="false"
               :year-controls="false"
@@ -225,7 +257,14 @@ function remove() {
             <B24Button
               v-for="item in ordered.filter((it) => it.date === day)"
               :key="item.id"
-              :label="item.title"
+              :label="item.time + ' · ' + item.title"
+              :color="
+                item.title.startsWith('Замер')
+                  ? 'air-secondary-accent'
+                  : item.title.startsWith('Монтаж')
+                    ? 'air-secondary-accent-1'
+                    : 'air-secondary-no-accent'
+              "
               class="max-w-full"
               size="xs"
               @click="edit(item)"
@@ -241,8 +280,22 @@ function remove() {
           />
           <p v-if="!ordered.length">Встреч пока нет.</p>
         </div>
+        <section v-if="view === 'day'" class="mb-3 grid gap-2 sm:hidden" aria-label="Выезды на день">
+          <h2 class="font-semibold">
+            Выезды на {{ dayLabel(selectedDay, { day: 'numeric', month: 'long' }) }}
+          </h2>
+          <B24Button
+            v-for="item in ordered.filter((item) => item.date === selectedDay)"
+            :key="item.id"
+            :label="item.time + ' · ' + item.title"
+            @click="edit(item)"
+          />
+          <p v-if="!ordered.some((item) => item.date === selectedDay)">
+            Свободный день для нового выезда.
+          </p>
+        </section>
         <TimeGrid
-          v-else
+          v-if="view === 'day' || view === 'week'"
           :days="view === 'day' ? [selectedDay] : days"
           :meetings="ordered"
           @edit="edit"
@@ -253,8 +306,8 @@ function remove() {
       ><template #body>
         <form class="grid justify-items-start gap-3" @submit.prevent="save">
           <label>Название <B24Input v-model="title" required /></label>
-          <label>Дата <input v-model="date" type="date" required ></label>
-          <label>Время <input v-model="time" type="time" required ></label>
+          <label>Дата <input v-model="date" type="date" required /></label>
+          <label>Время <input v-model="time" type="time" required /></label>
           <B24Button type="submit" color="air-primary" label="Сохранить встречу" />
           <template v-if="editing">
             <B24Button label="Отменить встречу" @click="remove" />
