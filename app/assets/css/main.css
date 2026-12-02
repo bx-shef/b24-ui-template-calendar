@@ -207,3 +207,17 @@ html[data-nav-direction='left']::view-transition-new(calendar) {
     animation: none !important;
   }
 }
+
+/* User-selected primary and neutral palettes, including surfaces painted by B24. */
+:root {
+  --ui-primary: var(--calendar-primary-light, var(--ui-color-accent-main-primary));
+  --ui-bg: var(--calendar-bg-light);
+  --ui-bg-elevated: var(--calendar-panel-light);
+}
+html.dark {
+  --ui-primary: var(--calendar-primary-dark, var(--ui-color-accent-main-primary));
+  --ui-bg: var(--calendar-bg-dark);
+  --ui-bg-elevated: var(--calendar-panel-dark);
+}
+body { background-color: var(--ui-bg); color: var(--calendar-text-light); }
+html.dark body { color: var(--calendar-text-dark); }

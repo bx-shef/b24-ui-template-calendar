@@ -1,6 +1,9 @@
 const surface = 'glass-material bg-(--glass-bg) ring ring-black/8 dark:ring-white/10 shadow-2xl'
 
 export default defineAppConfig({
+  colorMode: true,
+  colorModeInitialValue: 'auto' as const,
+  colorModeStorageKey: 'b24-calendar-color-mode',
   b24ui: {
     popover: { slots: { content: surface } },
     contextMenu: { slots: { content: surface } },
