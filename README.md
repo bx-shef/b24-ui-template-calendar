@@ -1,4 +1,19 @@
-# Календарь монтажной бригады
+# Calendar · Битрикс24 UI
+
+[![Calendar — готовый шаблон приложения](screenshots/readme-cover.webp)](https://calendar.templates.bx-shef.by/)
+
+![Nuxt](https://img.shields.io/badge/Nuxt-TypeScript-4B3CD0) ![Node.js](https://img.shields.io/badge/Node.js-24-4B3CD0) [![MIT](https://img.shields.io/badge/license-MIT-4B3CD0)](LICENSE)
+
+[Открыть демо](https://calendar.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/calendar/tree/f6ecdc9d7df0179585b07de8b133932e055160c3)
+
+```sh
+git clone https://github.com/bx-shef/b24-ui-template-calendar.git
+cd b24-ui-template-calendar
+npm ci
+npm run dev
+```
+
+Для запуска шаблона обязательных переменных окружения нет. 
 
 Рабочее расписание на Nuxt и Битрикс24 UI. В основе лежит Calendar из Nuxt UI. Из исходного приложения перенесены маршруты, разметка четырёх видов, обработчики указателя, редактор встречи, серверные обработчики и очередь изменений без сети. [Открыть календарь](https://calendar.templates.bx-shef.by/) · [Исходная ревизия Nuxt UI](https://github.com/nuxt-ui-templates/calendar/tree/f6ecdc9d7df0179585b07de8b133932e055160c3)
 
