@@ -1,5 +1,7 @@
 export default defineNuxtConfig({
-  modules: ['@bxshefby/b24ui-nuxt'],
+  modules: ['@bxshefby/b24ui-nuxt','@vueuse/nuxt'],
+  compatibilityDate: '2026-06-30',
+  experimental: { viewTransition: true },
   app: {
     head: {
       htmlAttrs: { lang: 'ru' },
@@ -34,5 +36,5 @@ export default defineNuxtConfig({
       ]
     }
   },
-  css: ['~/main.css']
+  css: ['~/assets/css/main.css']
 })
