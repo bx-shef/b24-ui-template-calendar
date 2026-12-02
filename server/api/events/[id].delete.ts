@@ -5,7 +5,7 @@ import { defineEventHandler, getRouterParam } from 'nuxt/server'
 export default defineEventHandler((event) => {
   const id = getRouterParam(event, 'id')!
 
-  useEditableStore(event).events.delete(id)
+  if (useStore(event).events.has(id)) useEditableStore(event).events.delete(id)
 
   return { id }
 })

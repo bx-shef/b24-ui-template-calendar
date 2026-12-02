@@ -5,6 +5,7 @@ import { addDays, addMinutes, addWeeks, set, startOfWeek } from 'date-fns'
 // What the handlers need from an event collection, so a session can stand in
 // for the seeded Map with a copy-on-write view
 interface EventSource {
+  has(id: string): boolean
   set(id: string, event: CalendarEvent): void
   delete(id: string): void
   values(): Iterable<CalendarEvent>
@@ -187,11 +188,15 @@ function forkEvents(base: Map<string, CalendarEvent>): EventSource {
   const changes = new Map<string, CalendarEvent | null>()
 
   return {
+    has(id) {
+      return changes.has(id) ? changes.get(id) !== null : base.has(id)
+    },
     set(id, event) {
       changes.set(id, event)
     },
     delete(id) {
-      changes.set(id, null)
+      if (base.has(id)) changes.set(id, null)
+      else changes.delete(id)
     },
     * values() {
       for (const [id, event] of base) {
@@ -239,7 +244,7 @@ export function useEditableStore(event: RequestEvent): Store {
     return touch(cookie, session)
   }
 
-  const id = cookie || crypto.randomUUID()
+  const id = crypto.randomUUID()
 
   setCookie(event, SESSION_COOKIE, id, {
     httpOnly: true,
