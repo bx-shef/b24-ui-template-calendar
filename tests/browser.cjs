@@ -12,6 +12,9 @@ async function verify(browser, width, colorScheme) {
     const page = await context.newPage()
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
+    page.on('console', message => {
+      if (message.type() === 'error') errors.push(message.text())
+    })
     async function visit(path) {
       const response = await page.goto(base + path)
       assert.equal(response.status(), 200, path)
@@ -33,6 +36,27 @@ async function verify(browser, width, colorScheme) {
     const title = page.getByPlaceholder('Новое событие')
     await title.waitFor()
     assert.match(await title.inputValue(), /встреча/i)
+    const eventName = 'Проверочная встреча с клиентом'
+    await title.fill(eventName)
+    await page.getByPlaceholder('Заметки').fill('Согласовать замер')
+    const [created] = await Promise.all([
+      page.waitForResponse(response => response.url().endsWith('/api/events') && response.request().method() === 'POST'),
+      title.press('Enter')
+    ])
+    assert.equal(created.status(), 201)
+    const event = await created.json()
+    await visit('/day/' + event.start.slice(0, 10))
+    const saved = page.locator('[data-event]').filter({ hasText: eventName }).first()
+    await saved.click()
+    assert.equal(await page.getByPlaceholder('Заметки').inputValue(), 'Согласовать замер')
+    const [deleted] = await Promise.all([
+      page.waitForResponse(response => response.url().includes('/api/events/') && response.request().method() === 'DELETE'),
+      page.getByRole('button', { name: 'Удалить событие' }).click()
+    ])
+    assert.ok(deleted.ok())
+    await saved.waitFor({ state: 'detached' })
+    await visit('/day/' + event.start.slice(0, 10))
+    assert.equal(await saved.count(), 0)
     assert.deepEqual(errors, [])
     console.log('PASS', width, colorScheme)
   } finally {
