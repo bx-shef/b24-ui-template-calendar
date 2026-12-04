@@ -66,6 +66,7 @@ async function onSubmit() {
         icon="i-bx24-actions-plus-50"
         size="sm"
         aria-label="Новое событие"
+        class="pointer-coarse:min-h-9 pointer-coarse:min-w-9"
       />
     </B24Tooltip>
 

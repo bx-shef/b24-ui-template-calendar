@@ -271,7 +271,7 @@ watch(
       />
 
       <span class="text-sm text-muted text-end w-16">Начало</span>
-      <div class="flex items-center gap-2">
+      <div class="flex min-w-0 flex-wrap items-center gap-2">
         <B24InputDate
           ref="startsDate"
           v-model="state.startDate"
@@ -311,7 +311,7 @@ watch(
 
       <span class="text-sm text-muted text-end w-16">Конец</span>
       <B24FormField name="endDate">
-        <div class="flex items-center gap-2">
+        <div class="flex min-w-0 flex-wrap items-center gap-2">
           <B24InputDate
             ref="endsDate"
             v-model="state.endDate"
@@ -366,6 +366,14 @@ watch(
         />
       </B24FormField>
     </div>
+
+    <B24Button
+      type="submit"
+      label="Готово"
+      color="air-primary"
+      block
+      class="sm:hidden"
+    />
 
     <B24Button
       v-if="event"
