@@ -77,7 +77,7 @@ function onViewChange(value: string | number) {
           variant="soft"
           size="sm"
           aria-label="Открыть меню"
-          class="lg:hidden shrink-0"
+          class="lg:hidden shrink-0 pointer-coarse:min-h-9 pointer-coarse:min-w-9"
           @click="isSidebarOpen = true"
         />
 
@@ -118,8 +118,8 @@ function onViewChange(value: string | number) {
         @update:model-value="onViewChange"
       >
         <template #default="{ item }">
-          <span class="sm:hidden">{{ item.label.charAt(0) }}</span>
-          <span class="hidden sm:inline">{{ item.label }}</span>
+          <span aria-hidden="true" class="sm:hidden">{{ item.label.charAt(0) }}</span>
+          <span class="max-sm:sr-only">{{ item.label }}</span>
         </template>
       </B24Tabs>
 
@@ -147,6 +147,7 @@ function onViewChange(value: string | number) {
               <B24Button
                 icon="i-bx24-outline-chevron-left-m"
                 aria-label="Назад"
+                class="pointer-coarse:min-h-9 pointer-coarse:min-w-9"
                 prefetch-on="interaction"
                 :to="pathFor(prevDate)"
                 @click="setDirection('left')"
@@ -169,6 +170,7 @@ function onViewChange(value: string | number) {
               <B24Button
                 icon="i-bx24-outline-chevron-right-m"
                 aria-label="Вперёд"
+                class="pointer-coarse:min-h-9 pointer-coarse:min-w-9"
                 prefetch-on="interaction"
                 :to="pathFor(nextDate)"
                 @click="setDirection('right')"
