@@ -77,7 +77,8 @@ async function verifyTouchInspector(browser, width) {
     await page.getByRole('button', { name: 'Новое событие', exact: true }).filter({ visible: true }).first().tap()
     const quick = page.getByPlaceholder('Замер завтра в 15:00')
     await quick.waitFor()
-    await quick.locator('xpath=ancestor::*[@role="dialog"][1]').getByRole('button', { name: 'Новое событие', exact: true }).tap()
+    const quickMenu = page.locator('[data-reka-popper-content-wrapper]').filter({ has: quick })
+    await quickMenu.getByRole('button', { name: /Новое событие/ }).tap()
 
     const title = page.getByPlaceholder('Новое событие')
     const form = page.locator('form').filter({ has: title })
