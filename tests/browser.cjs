@@ -74,6 +74,10 @@ async function verifyTouchInspector(browser, width) {
     const page = await context.newPage()
     // Mid-week gives the original side-anchored popover too little room on either side.
     await page.goto(base + '/month/2026-12-04')
+    await page.waitForFunction(() => {
+      const app = document.querySelector('#__nuxt')?.__vue_app__
+      return app && !app.config.globalProperties.$nuxt?.isHydrating
+    })
     await page.getByRole('button', { name: 'Новое событие', exact: true }).filter({ visible: true }).first().tap()
     const quick = page.getByPlaceholder('Замер завтра в 15:00')
     await quick.waitFor()
