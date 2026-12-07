@@ -284,6 +284,7 @@ watch(
                 variant="link"
                 size="xs"
                 icon="i-bx24-outline-calendar-empty"
+                :b24ui="{ leadingIcon: 'size-4' }"
                 aria-label="Выбрать дату начала"
                 class="p-0 rounded-xs"
               />
@@ -324,6 +325,7 @@ watch(
                   variant="link"
                   size="xs"
                   icon="i-bx24-outline-calendar-empty"
+                  :b24ui="{ leadingIcon: 'size-4' }"
                   aria-label="Выбрать дату окончания"
                   class="p-0 rounded-xs"
                 />
