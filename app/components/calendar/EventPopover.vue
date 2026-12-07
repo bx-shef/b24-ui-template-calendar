@@ -65,7 +65,7 @@ function onRemove() {
 
 const items = computed<ContextMenuItem[]>(() => [{
   label: 'Изменить',
-  icon: 'i-bx24-outline-edit-m',
+  icon: 'i-bx24-outline-edit-l',
   onSelect: () => openEvent(props.event.id)
 }, {
   label: 'Удалить',

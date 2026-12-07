@@ -131,7 +131,7 @@ function onViewChange(value: string | number) {
           text="Изменения синхронизируются при подключении"
         >
           <B24Badge
-            icon="i-bx24-main-cloud-error"
+            icon="i-bx24-outline-no-wifi"
             color="warning"
             variant="soft"
             :label="queue.length ? `Без сети (${queue.length})` : 'Без сети'"
@@ -145,7 +145,7 @@ function onViewChange(value: string | number) {
               :kbds="['arrowleft']"
             >
               <B24Button
-                icon="i-bx24-outline-chevron-left-m"
+                icon="i-bx24-outline-chevron-left-l"
                 aria-label="Назад"
                 class="pointer-coarse:min-h-9 pointer-coarse:min-w-9"
                 prefetch-on="interaction"
@@ -168,7 +168,7 @@ function onViewChange(value: string | number) {
               :kbds="['arrowright']"
             >
               <B24Button
-                icon="i-bx24-outline-chevron-right-m"
+                icon="i-bx24-outline-chevron-right-l"
                 aria-label="Вперёд"
                 class="pointer-coarse:min-h-9 pointer-coarse:min-w-9"
                 prefetch-on="interaction"

@@ -38,28 +38,32 @@ const templates = [
   ['chat-vue','Чат Vue'], ['editor','Редактор'], ['calendar','Календарь']
 ].map(([slug, label]) => ({ label, to: 'https://' + slug + '.templates.bx-shef.by/' }))
 const items = computed<DropdownMenuItem[][]>(() => [[{
-  label: 'Оформление',
+  label: 'Оформление', icon: 'i-bx24-outline-contrast',
   children: [
-    { label: 'Системное', value: 'system' }, { label: 'Светлое', value: 'light' }, { label: 'Тёмное', value: 'dark' }
+    { label: 'Системное', value: 'system', icon: 'i-bx24-outline-contrast' }, { label: 'Светлое', value: 'light', icon: 'i-bx24-outline-sun' }, { label: 'Тёмное', value: 'dark', icon: 'i-bx24-outline-moon' }
   ].map(option => ({
-    label: option.label, type: 'checkbox', checked: mode.preference === option.value,
+    label: option.label, icon: option.icon, type: 'checkbox', checked: mode.preference === option.value,
     onSelect: () => { mode.preference = option.value }
   }))
 }, {
-  label: 'Цвет календаря',
+  label: 'Цвет календаря', icon: 'i-bx24-outline-palette',
   children: paletteItems(accents, accent)
 }, {
-  label: 'Нейтральный оттенок',
+  label: 'Нейтральный оттенок', icon: 'i-bx24-outline-palette',
   children: paletteItems(neutrals, neutral)
 }], [
-  { label: 'Шаблоны', children: templates },
-  { label: 'Документация', to: 'https://b24-ui.bx-shef.by/' },
-  { label: 'Исходники', to: 'https://github.com/bx-shef/b24-ui-template-calendar' }
+  { label: 'Шаблоны', icon: 'i-bx24-outline-browser', children: templates },
+  { label: 'Документация', icon: 'i-bx24-crm-book-open', to: 'https://b24-ui.bx-shef.by/' },
+  { label: 'Исходники', icon: 'i-bx24-social-github', to: 'https://github.com/bx-shef/b24-ui-template-calendar' }
 ]])
 </script>
 <template>
   <B24DropdownMenu :items="items">
-    <B24Button label="Мастерская" icon="i-bx24-main-person" color="air-tertiary-no-accent" use-dropdown />
+    <B24Button label="Мастерская" icon="i-bx24-outline-person" color="air-tertiary-no-accent">
+      <template #trailing>
+        <B24Icon name="i-bx24-actions-expand-1" class="size-4" aria-hidden="true" />
+      </template>
+    </B24Button>
     <template #chip-leading="{ item }">
       <span class="size-3 rounded-full" :style="{ backgroundColor: (item as { chip: string }).chip }" />
     </template>

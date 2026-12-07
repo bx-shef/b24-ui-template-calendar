@@ -118,7 +118,7 @@ watch(pendingScroll, reveal)
           class="rounded-full flex items-center justify-center p-0.5 -mx-0.75"
         >
           <B24Icon
-            name="i-bx24-outline-calendar"
+            name="i-bx24-outline-calendar-empty"
             class="size-2.5 shrink-0 text-inverted"
           />
         </span>

@@ -242,7 +242,7 @@ watch(
               color="air-primary"
               variant="soft"
               size="sm"
-              trailing-icon="i-bx24-outline-chevron-down-s"
+              trailing-icon="i-bx24-actions-expand-1"
               aria-label="Календарь"
               class="-me-2"
               :content="{ position: 'item-aligned', align: 'start' }"
@@ -283,7 +283,7 @@ watch(
               <B24Button
                 variant="link"
                 size="xs"
-                icon="i-bx24-outline-calendar"
+                icon="i-bx24-outline-calendar-empty"
                 aria-label="Выбрать дату начала"
                 class="p-0 rounded-xs"
               />
@@ -323,7 +323,7 @@ watch(
                 <B24Button
                   variant="link"
                   size="xs"
-                  icon="i-bx24-outline-calendar"
+                  icon="i-bx24-outline-calendar-empty"
                   aria-label="Выбрать дату окончания"
                   class="p-0 rounded-xs"
                 />

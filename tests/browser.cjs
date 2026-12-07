@@ -35,6 +35,12 @@ async function verify(browser, width, colorScheme) {
     await quick.press('Enter')
     const title = page.getByPlaceholder('Новое событие')
     await title.waitFor()
+    await page.waitForFunction(() => {
+      const icon = document.querySelector('[class*="outline-calendar-empty"]')
+      if (!icon) return false
+      const style = getComputedStyle(icon)
+      return icon.getBoundingClientRect().width > 0 && (style.maskImage !== 'none' || style.backgroundImage !== 'none')
+    })
     assert.match(await title.inputValue(), /встреча/i)
     const eventName = 'Проверочная встреча с клиентом'
     await title.fill(eventName)
