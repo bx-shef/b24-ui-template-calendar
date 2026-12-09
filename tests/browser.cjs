@@ -35,6 +35,12 @@ async function verify(browser, width, colorScheme) {
     await quick.press('Enter')
     const title = page.getByPlaceholder('Новое событие')
     await title.waitFor()
+    await page.waitForFunction(() => {
+      const icon = document.querySelector('[aria-label="Выбрать дату начала"] [class*="outline-calendar-empty"]')
+      if (!icon) return false
+      const style = getComputedStyle(icon)
+      return icon.getBoundingClientRect().width >= 16 && (style.maskImage !== 'none' || style.backgroundImage !== 'none')
+    })
     assert.match(await title.inputValue(), /встреча/i)
     const eventName = 'Проверочная встреча с клиентом'
     await title.fill(eventName)
@@ -64,9 +70,53 @@ async function verify(browser, width, colorScheme) {
   }
 }
 
+async function verifyTouchInspector(browser, width) {
+  const context = await browser.newContext({
+    viewport: { width, height: 780 },
+    isMobile: true,
+    hasTouch: true
+  })
+  try {
+    const page = await context.newPage()
+    // Mid-week gives the original side-anchored popover too little room on either side.
+    await page.goto(base + '/month/2026-12-04')
+    await page.waitForFunction(() => {
+      const app = document.querySelector('#__nuxt')?.__vue_app__
+      return app && !app.config.globalProperties.$nuxt?.isHydrating
+    })
+    await page.getByRole('button', { name: 'Новое событие', exact: true }).filter({ visible: true }).first().tap()
+    const quick = page.getByPlaceholder('Замер завтра в 15:00')
+    await quick.waitFor()
+    const quickMenu = page.locator('[data-reka-popper-content-wrapper]').filter({ has: quick })
+    await quickMenu.getByRole('button', { name: /Новое событие/ }).tap()
+
+    const title = page.getByPlaceholder('Новое событие')
+    const form = page.locator('form').filter({ has: title })
+    const done = form.getByRole('button', { name: 'Готово', exact: true })
+    await done.waitFor()
+    for (const control of [title, form.getByPlaceholder('Заметки'), done]) {
+      const bounds = await control.boundingBox()
+      assert.ok(bounds && bounds.x >= 0 && bounds.x + bounds.width <= width, 'Поля и действия помещаются на экране')
+    }
+    await title.fill('Замер с телефона')
+    await form.getByPlaceholder('Заметки').fill('Уточнить ширину окна')
+    const [saved] = await Promise.all([
+      page.waitForResponse(r => r.url().endsWith('/api/events') && r.request().method() === 'POST'),
+      done.tap()
+    ])
+    assert.equal(saved.status(), 201)
+    assert.equal((await saved.json()).description, 'Уточнить ширину окна')
+    await form.waitFor({ state: 'detached' })
+    console.log('PASS touch inspector', width)
+  } finally {
+    await context.close()
+  }
+}
+
 async function run() {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
   try {
+    for (const width of [320, 390]) await verifyTouchInspector(browser, width)
     for (const width of [390, 1440]) {
       for (const theme of ['light', 'dark']) await verify(browser, width, theme)
     }

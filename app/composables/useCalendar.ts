@@ -46,7 +46,8 @@ const _useCalendar = () => {
 
   // The event form stands beside the event it belongs to. The day view has a
   // single column the width of the grid, so there is no beside to stand in
-  const formSide = computed<'bottom' | 'right'>(() => view.value === 'day' ? 'bottom' : 'right')
+  const narrowViewport = useMediaQuery('(max-width: 639px)')
+  const formSide = computed<'bottom' | 'right'>(() => narrowViewport.value || view.value === 'day' ? 'bottom' : 'right')
 
   const step = computed(() => {
     switch (view.value) {

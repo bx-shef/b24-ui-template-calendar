@@ -44,7 +44,7 @@ watch([() => route.fullPath, () => !!draft.value, isSearchOpen], () => {
         <NewEventMenu />
 
         <B24Button
-          icon="i-bx24-outline-cross-m"
+          icon="i-bx24-outline-cross-l"
           color="air-secondary-no-accent"
           variant="soft"
           size="sm"

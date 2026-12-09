@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@bxshefby/b24ui-nuxt": "2.20.0",
-    "@bxshefby/icons-json": "0.5.0",
+    "@bxshefby/icons-json": "0.7.0",
     "@internationalized/date": "3.12.4",
     "@vueuse/core": "14.4.0",
     "@vueuse/nuxt": "14.4.0",
@@ -39,6 +39,9 @@
     },
     "readdir-glob": {
       "minimatch": "11.0.10"
+    },
+    "@bxshefby/b24ui-nuxt": {
+      "@bxshefby/icons-json": "$@bxshefby/icons-json"
     }
   }
 }

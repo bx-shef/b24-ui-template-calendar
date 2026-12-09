@@ -63,15 +63,16 @@ async function onSubmit() {
   >
     <B24Tooltip text="Новое событие">
       <B24Button
-        icon="i-bx24-actions-plus-50"
+        icon="i-bx24-outline-plus-l"
         size="sm"
         aria-label="Новое событие"
+        class="pointer-coarse:min-h-9 pointer-coarse:min-w-9"
       />
     </B24Tooltip>
 
     <template #content>
       <B24Button
-        icon="i-bx24-main-calendar-2"
+        icon="i-bx24-outline-add-event"
         label="Новое событие"
         color="air-secondary-no-accent"
         variant="ghost"

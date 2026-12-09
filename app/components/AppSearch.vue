@@ -6,22 +6,22 @@ const { createAtAnchor } = useEventDraft()
 const { events, calendars, hiddenCalendars, toggleCalendar } = useCalendarEvents()
 
 const views = [
-  { label: 'День', value: 'day', icon: 'i-bx24-outline-calendar-with-slots', kbd: 'd' },
+  { label: 'День', value: 'day', icon: 'i-bx24-outline-calendar', kbd: 'd' },
   { label: 'Неделя', value: 'week', icon: 'i-bx24-outline-calendar-with-slots', kbd: 'w' },
-  { label: 'Месяц', value: 'month', icon: 'i-bx24-outline-calendar', kbd: 'm' },
-  { label: 'Год', value: 'year', icon: 'i-bx24-outline-calendar-empty', kbd: 'y' }
+  { label: 'Месяц', value: 'month', icon: 'i-bx24-outline-calendar-empty', kbd: 'm' },
+  { label: 'Год', value: 'year', icon: 'i-bx24-outline-calendar-year', kbd: 'y' }
 ] as const
 
 const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => [{
   id: 'actions',
   items: [{
     label: 'Новое событие',
-    icon: 'i-bx24-actions-plus-50',
+    icon: 'i-bx24-outline-plus-l',
     kbds: [{ value: 'n', variant: 'soft' }],
     onSelect: () => createAtAnchor()
   }, {
     label: 'Перейти к сегодняшней дате',
-    icon: 'i-bx24-main-calendar-check',
+    icon: 'i-bx24-outline-calendar-with-checks',
     kbds: [{ value: 't', variant: 'soft' }],
     to: pathFor(todayDate())
   }]
@@ -87,7 +87,7 @@ const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => [{
         <template #calendar-trailing="{ item, b24ui }">
           <B24Icon
             v-if="item.checked"
-            name="i-bx24-main-check"
+            name="i-bx24-outline-check-l"
             :class="b24ui.itemTrailingIcon()"
           />
         </template>

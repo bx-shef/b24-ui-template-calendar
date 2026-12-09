@@ -65,7 +65,7 @@ function onRemove() {
 
 const items = computed<ContextMenuItem[]>(() => [{
   label: 'Изменить',
-  icon: 'i-bx24-outline-edit-m',
+  icon: 'i-bx24-outline-edit-l',
   onSelect: () => openEvent(props.event.id)
 }, {
   label: 'Удалить',
@@ -105,7 +105,7 @@ const items = computed<ContextMenuItem[]>(() => [{
           content only mounts while it is open, which re-seeds it every time -->
         <B24Popover
           :open="open"
-          :b24ui="{ content: 'p-2 w-74' }"
+          :b24ui="{ content: 'p-2 w-74 max-sm:w-88 max-w-[calc(100vw-1rem)] max-h-[var(--reka-popover-content-available-height)] overflow-y-auto' }"
           :content="{ side: formSide }"
           @update:open="onUpdateOpen"
         >

@@ -242,7 +242,7 @@ watch(
               color="air-primary"
               variant="soft"
               size="sm"
-              trailing-icon="i-bx24-outline-chevron-down-s"
+              trailing-icon="i-bx24-actions-expand-1"
               aria-label="Календарь"
               class="-me-2"
               :content="{ position: 'item-aligned', align: 'start' }"
@@ -271,7 +271,7 @@ watch(
       />
 
       <span class="text-sm text-muted text-end w-16">Начало</span>
-      <div class="flex items-center gap-2">
+      <div class="flex min-w-0 flex-wrap items-center gap-2">
         <B24InputDate
           ref="startsDate"
           v-model="state.startDate"
@@ -283,7 +283,8 @@ watch(
               <B24Button
                 variant="link"
                 size="xs"
-                icon="i-bx24-outline-calendar"
+                icon="i-bx24-outline-calendar-empty"
+                :b24ui="{ leadingIcon: 'size-4' }"
                 aria-label="Выбрать дату начала"
                 class="p-0 rounded-xs"
               />
@@ -311,7 +312,7 @@ watch(
 
       <span class="text-sm text-muted text-end w-16">Конец</span>
       <B24FormField name="endDate">
-        <div class="flex items-center gap-2">
+        <div class="flex min-w-0 flex-wrap items-center gap-2">
           <B24InputDate
             ref="endsDate"
             v-model="state.endDate"
@@ -323,7 +324,8 @@ watch(
                 <B24Button
                   variant="link"
                   size="xs"
-                  icon="i-bx24-outline-calendar"
+                  icon="i-bx24-outline-calendar-empty"
+                  :b24ui="{ leadingIcon: 'size-4' }"
                   aria-label="Выбрать дату окончания"
                   class="p-0 rounded-xs"
                 />
@@ -366,6 +368,14 @@ watch(
         />
       </B24FormField>
     </div>
+
+    <B24Button
+      type="submit"
+      label="Готово"
+      color="air-primary"
+      block
+      class="sm:hidden"
+    />
 
     <B24Button
       v-if="event"
