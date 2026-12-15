@@ -15,7 +15,9 @@
 @utility calendar-today {
   background-color: var(--ui-primary);
   color: var(--calendar-today-text);
-  color: contrast-color(var(--ui-primary));
+  @supports (color: contrast-color(black)) {
+    color: contrast-color(var(--ui-primary));
+  }
 }
 
 @utility border-default { border-color: var(--ui-color-divider-default); }
