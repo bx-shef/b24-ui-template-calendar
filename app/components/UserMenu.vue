@@ -12,14 +12,17 @@ const accents = {
 const neutrals = { slate: 'Сланцевый', gray: 'Серый', zinc: 'Цинковый', neutral: 'Нейтральный', stone: 'Каменный' }
 type Accent = keyof typeof accents
 type Neutral = keyof typeof neutrals
+const lightAccentsWithWhiteText = new Set<Accent>(['red', 'blue', 'indigo', 'violet', 'purple', 'fuchsia'])
 const accent = useCookie<Accent>('calendar-palette-accent', { default: () => 'blue' })
 const neutral = useCookie<Neutral>('calendar-palette-neutral', { default: () => 'neutral' })
 const hasOwn = (obj: object, key: string) => Object.hasOwn(obj, key)
 useHead(() => {
-  const primary = palettes[hasOwn(accents, accent.value) ? accent.value : 'blue']
+  const accentName = hasOwn(accents, accent.value) ? accent.value : 'blue'
+  const primary = palettes[accentName]
   const shades = palettes[hasOwn(neutrals, neutral.value) ? neutral.value : 'neutral']
   return { htmlAttrs: { style: [
     '--calendar-primary-light:' + primary[600], '--calendar-primary-dark:' + primary[400],
+    '--calendar-today-text-light:' + (lightAccentsWithWhiteText.has(accentName) ? 'white' : 'black'),
     '--calendar-bg-light:' + shades[50], '--calendar-bg-dark:' + shades[950],
     '--calendar-panel-light:' + shades[100], '--calendar-panel-dark:' + shades[900],
     '--calendar-text-light:' + shades[900], '--calendar-text-dark:' + shades[100]
