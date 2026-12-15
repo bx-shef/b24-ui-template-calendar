@@ -213,7 +213,7 @@ function label(day: Date): string {
       :to="pathFor(toCalendarDate(day), 'day')"
       class="select-none row-start-1 justify-self-end inline-flex items-center justify-center h-6 min-w-6 m-0.5 px-1 py-1 text-xs pointer-coarse:h-8 pointer-coarse:min-w-8 pointer-coarse:text-sm font-semibold rounded-full transition-colors focus-visible:outline-3"
       :class="isToday(day)
-        ? 'text-inverted bg-primary active:bg-primary/75 outline-primary/25'
+        ? 'calendar-today outline-primary/25 active:scale-95'
         : [inFocus(day) ? 'text-default' : 'text-dimmed', 'hover:bg-(--control-bg) active:bg-(--control-bg) outline-inverted/25']"
       :style="{ gridColumn: index + 1 }"
     >

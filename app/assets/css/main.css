@@ -12,6 +12,14 @@
   --color-muted: var(--ui-color-base-60);
   --color-dimmed: var(--ui-color-base-50);
 }
+@utility calendar-today {
+  background-color: var(--ui-primary);
+  color: var(--calendar-today-text);
+  @supports (color: contrast-color(black)) {
+    color: contrast-color(var(--ui-primary));
+  }
+}
+
 @utility border-default { border-color: var(--ui-color-divider-default); }
 @utility bg-default { background-color: var(--ui-color-bg-content-primary); }
 @utility from-default { --tw-gradient-from: var(--ui-color-bg-content-primary); }
@@ -211,11 +219,13 @@ html[data-nav-direction='left']::view-transition-new(calendar) {
 /* User-selected primary and neutral palettes, including surfaces painted by B24. */
 :root {
   --ui-primary: var(--calendar-primary-light, var(--ui-color-accent-main-primary));
+  --calendar-today-text: var(--calendar-today-text-light, black);
   --ui-bg: var(--calendar-bg-light);
   --ui-bg-elevated: var(--calendar-panel-light);
 }
 html.dark {
   --ui-primary: var(--calendar-primary-dark, var(--ui-color-accent-main-primary));
+  --calendar-today-text: black;
   --ui-bg: var(--calendar-bg-dark);
   --ui-bg-elevated: var(--calendar-panel-dark);
 }

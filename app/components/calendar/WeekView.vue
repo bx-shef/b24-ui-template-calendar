@@ -216,7 +216,7 @@ onMounted(async () => {
           </span>
           <span
             class="flex items-center justify-center size-6 font-semibold rounded-full"
-            :class="isToday(day) ? 'bg-primary text-inverted' : 'text-highlighted'"
+            :class="isToday(day) ? 'calendar-today' : 'text-highlighted'"
           >
             {{ day.getDate() }}
           </span>
