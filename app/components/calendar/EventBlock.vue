@@ -87,7 +87,7 @@ const compact = computed(() => props.positioned.height < 40)
       <span class="w-full font-medium truncate">{{ event.title }}</span>
       <span
         v-if="!compact || dragging"
-        class="w-full truncate opacity-80 tabular-nums"
+        class="w-full truncate text-muted tabular-nums"
       >
         {{ previewTimes }}
       </span>

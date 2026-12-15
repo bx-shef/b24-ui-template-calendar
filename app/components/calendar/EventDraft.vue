@@ -137,7 +137,7 @@ watch(pendingScroll, reveal)
         <span
           v-if="times"
           class="truncate tabular-nums"
-          :class="variant === 'block' ? 'w-full opacity-80' : 'ms-auto shrink-0 text-muted text-[11px]'"
+          :class="variant === 'block' ? 'w-full text-muted' : 'ms-auto shrink-0 text-muted text-[11px]'"
         >{{ variant === 'block' ? times : formatTime(draft!.start) }}</span>
       </div>
     </template>
