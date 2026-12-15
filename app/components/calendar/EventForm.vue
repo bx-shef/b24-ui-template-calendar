@@ -374,17 +374,14 @@ watch(
       label="Готово"
       color="air-primary"
       block
-      class="sm:hidden"
     />
 
     <B24Button
       v-if="event"
       icon="i-bx24-outline-trashcan"
       label="Удалить событие"
-      color="air-primary-alert"
-      variant="soft"
+      color="air-tertiary"
       size="sm"
-      block
       @click="emit('remove', event.id)"
     />
   </B24Form>
