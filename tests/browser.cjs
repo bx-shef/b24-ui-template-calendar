@@ -47,7 +47,7 @@ async function verify(browser, width, colorScheme) {
     await page.getByPlaceholder('Заметки').fill('Согласовать замер')
     const [created] = await Promise.all([
       page.waitForResponse(response => response.url().endsWith('/api/events') && response.request().method() === 'POST'),
-      title.press('Enter')
+      page.getByRole('button', { name: 'Готово', exact: true }).click()
     ])
     assert.equal(created.status(), 201)
     const event = await created.json()
