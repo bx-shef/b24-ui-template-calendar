@@ -9,8 +9,10 @@
   --color-warning: #b26809;
   --color-error: #bf303f;
   --color-highlighted: var(--ui-color-base-1);
-  --color-muted: var(--ui-color-base-60);
-  --color-dimmed: var(--ui-color-base-50);
+  --color-muted: var(--ui-color-base-2);
+  --text-color-muted: var(--ui-color-base-2);
+  --color-dimmed: var(--ui-color-base-3);
+  --text-color-dimmed: var(--ui-color-base-3);
 }
 @utility calendar-today {
   background-color: var(--ui-primary);
@@ -21,6 +23,14 @@
 }
 
 @utility border-default { border-color: var(--ui-color-divider-default); }
+@utility border-calendar-hour {
+  border-color: color-mix(in srgb, var(--ui-color-base-1) 14%, transparent);
+}
+@utility border-calendar-day {
+  border-color: color-mix(in srgb, var(--ui-color-base-1) 20%, transparent);
+}
+@utility border-calendar-month-start { border-inline-start-color: var(--calendar-month-divider); }
+@utility border-calendar-month-end { border-bottom-color: var(--calendar-month-divider); }
 @utility bg-default { background-color: var(--ui-color-bg-content-primary); }
 @utility from-default { --tw-gradient-from: var(--ui-color-bg-content-primary); }
 @theme static {
@@ -218,6 +228,7 @@ html[data-nav-direction='left']::view-transition-new(calendar) {
 
 /* User-selected primary and neutral palettes, including surfaces painted by B24. */
 :root {
+  --calendar-month-divider: color-mix(in srgb, var(--ui-color-base-1) 28%, transparent);
   --ui-primary: var(--calendar-primary-light, var(--ui-color-accent-main-primary));
   --calendar-today-text: var(--calendar-today-text-light, black);
   --ui-bg: var(--calendar-bg-light);

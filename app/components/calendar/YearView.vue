@@ -61,7 +61,7 @@ onMounted(() => {
           {{ formatMonth(month.first) }}
         </NuxtLink>
 
-        <div class="max-sm:hidden grid grid-cols-7 mt-2 text-center text-[10px] font-medium text-dimmed">
+        <div class="max-sm:hidden grid grid-cols-7 mt-2 text-center text-[10px] font-medium text-muted">
           <span
             v-for="(weekday, index) in weekdays"
             :key="index"

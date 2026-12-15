@@ -191,11 +191,11 @@ function label(day: Date): string {
       v-for="({ day }, index) in cells"
       :key="`day-${day.getTime()}`"
       :data-date="isoDate(day)"
-      class="row-span-full border-b border-default"
+      class="row-span-full border-b border-calendar-day"
       :class="[
         index !== 0 && 'border-s',
-        index !== 0 && day.getDate() === 1 && 'border-s-accented',
-        endsMonth(day) && 'border-b-accented',
+        index !== 0 && day.getDate() === 1 && 'border-calendar-month-start',
+        endsMonth(day) && 'border-calendar-month-end',
         isWeekend(day) && 'bg-(--weekend-bg)'
       ]"
       :style="{ gridColumn: index + 1 }"

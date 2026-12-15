@@ -168,7 +168,7 @@ onMounted(async () => {
           <span
             v-for="hour in hours"
             :key="hour"
-            class="absolute end-2 -translate-y-1/2 text-[11px] text-dimmed tabular-nums"
+            class="absolute end-2 -translate-y-1/2 text-[11px] text-muted tabular-nums"
             :style="{ top: `${hour * HOUR_HEIGHT}px` }"
           >
             {{ formatHour(hour) }}
@@ -208,7 +208,7 @@ onMounted(async () => {
         <div
           v-for="day in days"
           :key="day.getTime()"
-          class="flex items-center justify-center gap-1 py-2 text-sm border-s border-default"
+          class="flex items-center justify-center gap-1 py-2 text-sm border-s border-calendar-day"
           :class="isWeekend(day) && 'bg-(--weekend-bg)'"
         >
           <span class="text-muted">
@@ -227,10 +227,10 @@ onMounted(async () => {
         chips: the row still stands at its size with nothing in it, and the
         column separators reach the border closing it -->
       <div
-        class="grid border-t border-default"
+        class="grid border-t border-calendar-day"
         :style="{ ...gridStyle, gridTemplateRows: `repeat(${allDayLanes}, ${ALL_DAY_LANE_HEIGHT}px)` }"
       >
-        <span class="row-span-full self-center text-[10px] text-dimmed text-end pe-2">
+        <span class="row-span-full self-center text-[10px] text-muted text-end pe-2">
           весь день
         </span>
 
@@ -240,7 +240,7 @@ onMounted(async () => {
           v-for="(day, index) in days"
           :key="`all-day-${day.getTime()}`"
           :data-date="isoDate(day)"
-          class="row-span-full border-s border-default"
+          class="row-span-full border-s border-calendar-day"
           :class="isWeekend(day) && 'bg-(--weekend-bg)'"
           :style="{ gridColumn: index + 2 }"
           @pointerdown="onGridPointerdown($event, { kind: 'allDay', day })"

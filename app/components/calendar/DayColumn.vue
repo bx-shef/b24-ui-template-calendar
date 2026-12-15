@@ -31,7 +31,7 @@ function anchored(event: CalendarEvent): boolean {
   <div
     data-day-column
     :data-date="isoDate(day)"
-    class="relative border-s border-default snap-start"
+    class="relative border-s border-calendar-day snap-start"
     :class="isWeekend(day) && 'bg-(--weekend-bg)'"
     :style="{ height: `${24 * HOUR_HEIGHT}px` }"
     @pointerdown="onGridPointerdown($event, { kind: 'timed', day })"
@@ -40,7 +40,7 @@ function anchored(event: CalendarEvent): boolean {
     <div
       v-for="hour in 23"
       :key="hour"
-      class="absolute inset-x-0 border-t border-default pointer-events-none snap-start"
+      class="absolute inset-x-0 border-t border-calendar-hour pointer-events-none snap-start"
       :style="{ top: `${hour * HOUR_HEIGHT}px` }"
     />
 
