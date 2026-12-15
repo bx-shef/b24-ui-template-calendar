@@ -1,42 +1,20 @@
 <script setup lang="ts">
+import { ru } from '@bxshefby/b24ui-nuxt/locale'
 import type { NuxtError } from '#app'
 
-const props = defineProps<{
-  error: NuxtError
-}>()
-
-// error.vue replaces app.vue entirely, so it owns the shared events state
-// here for the same reason: the sidebar (calendar list, mini calendar) and
-// command palette read from it
-useCalendarEvents()
-
-const notFound = computed(() => props.error.statusCode === 404)
-
-useSeoMeta({
-  title: () => notFound.value ? 'Страница не найдена' : 'Ошибка приложения',
-  description: () => notFound.value
-    ? 'Проверьте адрес или откройте календарь.'
-    : 'Не удалось загрузить календарь.'
-})
-
-useHead({
-  htmlAttrs: {
-    lang: 'ru'
-  }
-})
+defineProps<{ error: NuxtError }>()
+useHead({ htmlAttrs: { lang: 'ru' } })
 </script>
 
 <template>
-  <B24App>
-    <div class="isolate relative flex h-svh overflow-hidden">
-      <AppSidebar />
-
-      <B24Error
-        :error="error"
-        class="flex-1"
-      />
-
-      <AppSearch />
-    </div>
+  <B24App :locale="ru">
+    <B24Error
+      :error="{
+        statusCode: error.statusCode,
+        statusMessage: error.statusCode === 404 ? 'Страница не найдена' : 'Произошла ошибка',
+        message: error.statusCode === 404 ? 'Проверьте адрес или вернитесь на главную.' : 'Попробуйте открыть главную страницу.'
+      }"
+      :clear="{ label: 'На главную', to: '/' }"
+    />
   </B24App>
 </template>
