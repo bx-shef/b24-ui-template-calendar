@@ -16,7 +16,7 @@
 }
 @utility calendar-today {
   background-color: var(--ui-primary);
-  color: var(--calendar-today-text);
+  color: black;
   @supports (color: contrast-color(black)) {
     color: contrast-color(var(--ui-primary));
   }
@@ -75,6 +75,7 @@
   --ui-bg: var(--ui-color-bg-content-primary);
   --ui-bg-elevated: var(--ui-color-bg-content-secondary);
   --ui-primary: var(--ui-color-accent-main-primary);
+  --calendar-month-divider: color-mix(in srgb, var(--ui-color-base-1) 28%, transparent);
   --ui-header-height: 3.5rem;
   /* Every `rounded-*` utility resolves to `calc(var(--ui-radius) * n)`, so this
      one value rounds every surface at once: `rounded-md` lands at 12px for the
@@ -226,19 +227,4 @@ html[data-nav-direction='left']::view-transition-new(calendar) {
   }
 }
 
-/* User-selected primary and neutral palettes, including surfaces painted by B24. */
-:root {
-  --calendar-month-divider: color-mix(in srgb, var(--ui-color-base-1) 28%, transparent);
-  --ui-primary: var(--calendar-primary-light, var(--ui-color-accent-main-primary));
-  --calendar-today-text: var(--calendar-today-text-light, black);
-  --ui-bg: var(--calendar-bg-light);
-  --ui-bg-elevated: var(--calendar-panel-light);
-}
-html.dark {
-  --ui-primary: var(--calendar-primary-dark, var(--ui-color-accent-main-primary));
-  --calendar-today-text: black;
-  --ui-bg: var(--calendar-bg-dark);
-  --ui-bg-elevated: var(--calendar-panel-dark);
-}
-body { background-color: var(--ui-bg); color: var(--calendar-text-light); }
-html.dark body { color: var(--calendar-text-dark); }
+body { background-color: var(--ui-bg); color: var(--ui-color-base-1); }
