@@ -7,7 +7,7 @@
 [Открыть демо](https://calendar.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/calendar/tree/f6ecdc9d7df0179585b07de8b133932e055160c3)
 
 ```sh
-git clone https://github.com/bx-shef/b24-ui-template-calendar.git
+git clone --branch main https://github.com/bx-shef/b24-ui-template-calendar.git
 cd b24-ui-template-calendar
 npm ci
 npm run dev
@@ -45,6 +45,6 @@ npm run build
 node .output/server/index.mjs
 ```
 
-Демо публикуется Docker-процессом семейства из закреплённого SHA. Пункт «О шаблоне» показывает ссылку на сборку. [Инструкция по публикации](https://github.com/bx-shef/b24-ui/tree/staging/mock-first-templates-116/deploy/templates)
+Демо публикуется Docker-процессом семейства из проверенной ветки `main`. Пункт «О шаблоне» показывает ссылку на сборку. [Инструкция по публикации](https://github.com/bx-shef/b24-ui/tree/main/deploy/templates)
 
 [Все шаблоны](https://b24-ui.bx-shef.by/templates/) · [Dashboard](https://dashboard.templates.bx-shef.by/) · [Editor](https://editor.templates.bx-shef.by/) · [Библиотека UI](https://b24-ui.bx-shef.by/) · [JS SDK](https://b24-js-sdk.bx-shef.by/) · [Иконки](https://b24-icons.bx-shef.by/) · [Календарь Битрикс24](https://www.bitrix24.ru/features/company/calendar/)
