@@ -58,7 +58,14 @@ function onUpdateOpen(value: boolean) {
   }
 }
 
+const confirming = ref(false)
+
+function requestRemoval() {
+  confirming.value = true
+}
+
 function onRemove() {
+  confirming.value = false
   closeEvent(props.event.id)
   removeEvent(props.event.id)
 }
@@ -71,7 +78,7 @@ const items = computed<ContextMenuItem[]>(() => [{
   label: 'Удалить',
   icon: 'i-bx24-outline-trashcan',
   color: 'air-primary-alert',
-  onSelect: onRemove
+  onSelect: requestRemoval
 }])
 </script>
 
@@ -115,7 +122,7 @@ const items = computed<ContextMenuItem[]>(() => [{
             <CalendarEventForm
               :event="event"
               @save="updateEvent"
-              @remove="onRemove"
+              @remove="requestRemoval"
               @submit="closeEvent(event.id)"
               @escape="closeEvent(event.id)"
             />
@@ -123,5 +130,20 @@ const items = computed<ContextMenuItem[]>(() => [{
         </B24Popover>
       </div>
     </B24ContextMenu>
+
+    <B24Modal
+      v-if="active"
+      v-model:open="confirming"
+      title="Удалить событие?"
+      description="Событие исчезнет из календаря. Восстановить его нельзя."
+      :confirm="{
+        warning: true,
+        actions: [
+          { key: 'cancel', label: 'Отмена' },
+          { key: 'confirm', label: 'Удалить' }
+        ]
+      }"
+      @confirm="onRemove"
+    />
   </div>
 </template>

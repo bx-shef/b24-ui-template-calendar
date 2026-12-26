@@ -55,9 +55,17 @@ async function verify(browser, width, colorScheme) {
     const saved = page.locator('[data-event]').filter({ hasText: eventName }).first()
     await saved.click()
     assert.equal(await page.getByPlaceholder('Заметки').inputValue(), 'Согласовать замер')
+    const request = page.getByRole('button', { name: 'Удалить событие' })
+    const confirm = page.getByRole('dialog', { name: 'Удалить событие?' })
+    await request.click()
+    await confirm.getByRole('button', { name: 'Отмена' }).click()
+    await confirm.waitFor({ state: 'hidden' })
+    await saved.waitFor()
+    if (!await request.isVisible()) await saved.click()
+    await request.click()
     const [deleted] = await Promise.all([
       page.waitForResponse(response => response.url().includes('/api/events/') && response.request().method() === 'DELETE'),
-      page.getByRole('button', { name: 'Удалить событие' }).click()
+      confirm.getByRole('button', { name: 'Удалить', exact: true }).click()
     ])
     assert.ok(deleted.ok())
     await saved.waitFor({ state: 'detached' })
