@@ -55,6 +55,22 @@ async function verify(browser, width, colorScheme) {
     const saved = page.locator('[data-event]').filter({ hasText: eventName }).first()
     await saved.click()
     assert.equal(await page.getByPlaceholder('Заметки').inputValue(), 'Согласовать замер')
+    const calendar = page.getByRole('combobox', { name: 'Календарь' })
+    await calendar.click()
+    const personal = event.calendarId !== 'personal'
+    const [changed] = await Promise.all([
+      page.waitForResponse(r => r.url().includes('/api/events/') && r.request().method() === 'PATCH'),
+      page.getByRole('option', { name: personal ? 'Личное' : 'Монтажи' }).click()
+    ])
+    assert.ok(changed.ok())
+    assert.equal(changed.request().postDataJSON().calendarId, personal ? 'personal' : 'work')
+    const minute = page.getByRole('spinbutton').last()
+    const [edited] = await Promise.all([
+      page.waitForResponse(r => r.url().includes('/api/events/') && r.request().method() === 'PATCH'),
+      minute.press('ArrowUp')
+    ])
+    assert.ok(edited.ok())
+    assert.notEqual(edited.request().postDataJSON().end, event.end)
     const request = page.getByRole('button', { name: 'Удалить событие' })
     const confirm = page.getByRole('dialog', { name: 'Удалить событие?' })
     await request.click()
@@ -71,11 +87,61 @@ async function verify(browser, width, colorScheme) {
     await saved.waitFor({ state: 'detached' })
     await visit('/day/' + event.start.slice(0, 10))
     assert.equal(await saved.count(), 0)
+    if (width === 1440) await verifyWeek(page, width)
     assert.deepEqual(errors, [])
     console.log('PASS', width, colorScheme)
   } finally {
     await context.close()
   }
+}
+
+async function verifyWeek(page, width) {
+  await page.route('**/api/events?*', route => {
+    const start = new Date(new URL(route.request().url()).searchParams.get('start'))
+    start.setUTCDate(start.getUTCDate() + 2)
+    const day = start.toISOString().slice(0, 10)
+    return route.fulfill({
+      json: Array.from({ length: 7 }, (_, i) => ({
+        id: 'visit-' + i,
+        title: 'Выезд ' + (i + 1),
+        calendarId: 'work',
+        start: day + 'T12:00:00',
+        end: day + 'T13:00:00'
+      }))
+    })
+  })
+  await page.goto(base + '/week/2026-12-28')
+  await page.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__?.config.globalProperties.$nuxt?.isHydrating === false)
+  await page.getByText(/Изменения видны только вам/).waitFor()
+  await page.getByRole('button', { name: /^Выбрать дату,/ }).click()
+  await page.getByRole('dialog').locator('[data-value="2027-01-04"]').click()
+  await page.waitForURL('**/week/2027-01-04')
+  const group = page.getByRole('button', { name: /^Показать события: 7/ })
+  await group.scrollIntoViewIfNeeded()
+  assert.match(await group.innerText(), /\+6/)
+  await group.press('Enter')
+  const last = page.getByRole('menuitem').filter({ hasText: 'Выезд 7' })
+  await last.waitFor()
+  assert.equal(await page.getByRole('menuitem').count(), 7)
+  await last.click()
+  const title = page.getByPlaceholder('Новое событие')
+  await title.waitFor()
+  assert.equal(await title.inputValue(), 'Выезд 7')
+  const done = page.getByRole('button', { name: 'Готово', exact: true })
+  if (width <= 390) {
+    await page.waitForFunction(() => {
+      const dialog = document.querySelector('form')?.closest('[role=dialog]')
+      if (!dialog) return false
+      const rect = dialog.getBoundingClientRect()
+      return rect.left >= 0 && rect.right <= innerWidth && rect.top >= 0 && rect.bottom <= innerHeight
+        && dialog.scrollHeight <= dialog.clientHeight + 1
+    })
+  }
+  await page.getByRole('button', { name: 'Удалить событие' }).click()
+  await page.getByRole('dialog', { name: 'Удалить событие?' }).getByRole('button', { name: 'Отмена' }).click()
+  await done.click()
+  await group.waitFor()
+  await page.unroute('**/api/events?*')
 }
 
 async function verifyTouchInspector(browser, width) {
@@ -87,6 +153,7 @@ async function verifyTouchInspector(browser, width) {
   try {
     const page = await context.newPage()
     // Mid-week gives the original side-anchored popover too little room on either side.
+    await verifyWeek(page, width)
     await page.goto(base + '/month/2026-12-04')
     await page.waitForFunction(() => {
       const app = document.querySelector('#__nuxt')?.__vue_app__

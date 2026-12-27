@@ -33,6 +33,10 @@ const gridStyle = computed(() => ({
   gridTemplateColumns: `3.5rem repeat(${days.value.length}, minmax(0, 1fr))`
 }))
 
+// Allow for the time gutter and reserve 80 px per visible event.
+const { width: gridWidth } = useElementSize(useTemplateRef('grid'))
+const maxColumns = computed(() => Math.max(1, Math.floor((gridWidth.value - 56) / days.value.length / 80)))
+
 // The draft joins the events it is being drawn among, so the layout gives it
 // a real slot and the day reflows around it the way it would for a real one
 const timedEvents = computed(() => {
@@ -43,7 +47,8 @@ const timedEvents = computed(() => {
       ...eventsForDay(day).filter(event => !event.allDay),
       ...(drafted && isSameDay(new Date(drafted.start), day) ? [drafted] : [])
     ],
-    day
+    day,
+    maxColumns.value
   ))
 })
 
@@ -138,7 +143,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="relative flex-1 flex flex-col min-h-0">
+  <div ref="grid" class="relative flex-1 flex flex-col min-h-0">
     <!-- Starts at the page top, the grid padding leaves the chrome band free
       so events scroll behind the blur. `z-0` keeps a dragged event under the
       floating header the way `isolate` did, without turning this into a

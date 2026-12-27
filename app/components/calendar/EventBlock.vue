@@ -65,7 +65,7 @@ const compact = computed(() => props.positioned.height < 40)
     <button
       type="button"
       data-event
-      class="absolute flex flex-col items-start overflow-hidden rounded-xs px-3 py-1 text-xs text-start transition-colors select-none touch-none focus-visible:outline-3"
+      class="absolute flex flex-col items-start overflow-hidden rounded-xs ps-2.5 pe-1 py-1 text-xs text-start transition-colors select-none touch-none focus-visible:outline-3"
       :class="[
         eventBlockClasses[color],
         eventOutlineClasses[color],

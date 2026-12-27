@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { parseDate, type CalendarDate } from '@internationalized/date'
 
+const emit = defineEmits<{ select: [] }>()
 const { view, date, pathFor } = useCalendar()
 const { warmRange } = useCalendarEvents()
 
@@ -8,6 +9,7 @@ const model = computed({
   get: () => date.value,
   set(value: CalendarDate | null | undefined) {
     if (value) {
+      emit('select')
       navigateTo(pathFor(value))
     }
   }
