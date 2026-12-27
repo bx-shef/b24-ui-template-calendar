@@ -50,3 +50,26 @@ node .output/server/index.mjs
 Демо публикуется Docker-процессом семейства из проверенной ветки `main`. Пункт «О шаблоне» показывает ссылку на сборку. [Инструкция по публикации](https://github.com/bx-shef/b24-ui/tree/main/deploy/templates)
 
 [Все шаблоны](https://b24-ui.bx-shef.by/templates/) · [Dashboard](https://dashboard.templates.bx-shef.by/) · [Editor](https://editor.templates.bx-shef.by/) · [Библиотека UI](https://b24-ui.bx-shef.by/) · [JS SDK](https://b24-js-sdk.bx-shef.by/) · [Иконки](https://b24-icons.bx-shef.by/) · [Календарь Битрикс24](https://www.bitrix24.ru/features/company/calendar/)
+
+## Деплой в Битрикс24 Вайбкод
+
+Для шаблона `calendar` используйте профиль `catalog`. Добавьте его в корневой `vibecode.json`, сохранив другие профили, и закоммитьте файл. GitHub Action читает конфигурацию из HEAD.
+
+```json
+{
+  "catalog": {
+    "runtime": "node24",
+    "directory": ".output",
+    "start": "node server/index.mjs",
+    "healthPath": "/"
+  }
+}
+```
+
+На Linux с Node.js 24 выполните `npm ci` и `npm run build`. В корень архива попадает содержимое `.output`. Из корня архива сервер запускается командой `node server/index.mjs` на порту 3000.
+
+[Скопируйте workflow из Starter](https://github.com/bx-shef/b24-ui-template-starter/blob/343b5c5d4dae949ec00beeef75dd35ca901beb8b/docs/VIBECODE.md#пример-workflow-для-каталога). Сначала проверьте упаковку с выключенным `deploy`. Для отправки в приватное приложение Galaxy укажите VIBE_SERVER_ID и передайте VIBE_API_KEY и полный VIBE_ENV_JSON только защищённому шагу публикации. При обновлении укажите версию снимка в `base`.
+
+После публикации проверьте `/`. Введите текст в форме события и проверьте, что он виден в форме.
+
+[Быстрый старт](https://vibecode.bitrix24.tech/docs/quickstart) · [Deploy API](https://vibecode.bitrix24.tech/docs/infra/deploy/deploy) · [Секреты приложения](https://vibecode.bitrix24.tech/docs/applications/app-secrets)
