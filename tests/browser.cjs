@@ -26,6 +26,9 @@ async function verify(browser, width, colorScheme) {
     await visit('/')
     assert.equal(await page.locator('html').getAttribute('lang'), 'ru')
     assert.ok(await page.title())
+    const canonical = await page.locator('link[rel="canonical"]').getAttribute('href')
+    assert.ok(canonical)
+    assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'), canonical)
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
     await page.keyboard.press('Tab')
     assert.ok(await page.evaluate(() => document.activeElement !== document.body))
@@ -121,7 +124,10 @@ async function verifyWeek(page, width) {
   assert.equal(await page.locator('[data-day-column]').count(), width < 640 ? 3 : 7)
   const tabs = page.getByRole('tab')
   assert.equal(await tabs.count(), 4)
-  assert.ok(await tabs.evaluateAll(items => items.every(el => el.offsetWidth >= 36 && el.offsetHeight >= 36)))
+  assert.ok(await tabs.evaluateAll(items => items.every(el => {
+    const { width, height, left, right } = el.getBoundingClientRect()
+    return width >= 40 && height >= 40 && left >= 0 && right <= innerWidth
+  })), 'View tabs must fit the viewport and measure at least 40 × 40 CSS pixels')
   assert.equal(await tabs.nth(1).getAttribute('aria-selected'), 'true')
   assert.match(await group.innerText(), /\+6/)
   await group.press('Enter')
@@ -226,9 +232,30 @@ async function verifyMissingPage(browser, colorScheme) {
   }
 }
 
+async function verifySitemap(browser) {
+  const page = await browser.newPage()
+  try {
+    const sitemap = await page.request.get(base + '/sitemap.xml')
+    assert.equal(sitemap.status(), 200)
+    const urls = await page.evaluate(xml => {
+      const doc = new DOMParser().parseFromString(xml, 'application/xml')
+      return Array.from(doc.querySelectorAll('url > loc'), el => el.textContent.trim())
+    }, await sitemap.text())
+    assert.ok(urls.length > 0)
+    for (const url of urls) {
+      const { pathname, search } = new URL(url)
+      const response = await page.request.get(base + pathname + search, { maxRedirects: 0 })
+      assert.equal(response.status(), 200, url)
+    }
+  } finally {
+    await page.close()
+  }
+}
+
 async function run() {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
   try {
+    await verifySitemap(browser)
     for (const theme of ['light', 'dark']) await verifyMissingPage(browser, theme)
     for (const width of [320, 390]) await verifyTouchInspector(browser, width)
     for (const width of [390, 1440]) {
