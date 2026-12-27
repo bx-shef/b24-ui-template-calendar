@@ -30,6 +30,7 @@ definePageMeta({
 const { view, date, title, monthLabelsVisible, prevDate, nextDate, pathFor, setDirection, isSidebarOpen } = useCalendar()
 const { online, queue } = useCalendarEvents()
 
+const pickerOpen = ref(false)
 const views = [
   { label: 'День', value: 'day' },
   { label: 'Неделя', value: 'week' },
@@ -94,7 +95,25 @@ function onViewChange(value: string | number) {
           class="flex items-baseline gap-1.5 text-xl sm:text-2xl tracking-tight min-w-0 flex-1 transition-opacity duration-0"
           :class="view === 'month' && monthLabelsVisible ? 'opacity-0 delay-150' : 'opacity-100'"
         >
-          <span class="font-bold text-highlighted truncate">{{ title.months }}</span>
+          <B24Popover
+            v-if="view === 'week' || view === 'day'"
+            v-model:open="pickerOpen"
+            :content="{ align: 'start' }"
+          >
+            <button
+              type="button"
+              class="inline-flex min-w-0 items-center gap-1 font-bold text-highlighted"
+              :aria-label="`Выбрать дату, ${title.months} ${title.year}`"
+            >
+              <span class="hidden min-[400px]:inline truncate">{{ title.months }}</span>
+              <span class="text-sm min-[400px]:hidden">{{ formatShortMonth(toDate(date)) }}</span>
+              <B24Icon name="i-bx24-outline-chevron-down-s" class="size-4 shrink-0 max-[360px]:hidden" />
+            </button>
+            <template #content>
+              <CalendarMini class="p-2" @select="pickerOpen = false" />
+            </template>
+          </B24Popover>
+          <span v-else class="font-bold text-highlighted truncate">{{ title.months }}</span>
           <span class="font-normal text-muted hidden sm:inline">{{ title.year }}</span>
         </h1>
       </div>
@@ -190,12 +209,16 @@ function onViewChange(value: string | number) {
       <CalendarWeekView v-else />
     </div>
 
+    <p class="shrink-0 py-1 px-2 text-center text-xs text-muted">
+      Демо. Изменения видны только вам и хранятся до суток.
+    </p>
+
     <!-- The phone toolbar, down where the thumb is, the way iOS keeps Today
       and its actions. Today stands in for the header one that has no room
       below `sm`, and `+` for the sidebar one that is a menu away below `lg`.
       These float over the grid itself, so they carry the blur the header
       buttons borrow from the header -->
-    <div class="lg:hidden absolute inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-20 flex items-center justify-between pointer-events-none *:pointer-events-auto">
+    <div class="lg:hidden absolute inset-x-4 bottom-[calc(3rem+env(safe-area-inset-bottom))] z-20 flex items-center justify-between pointer-events-none *:pointer-events-auto">
       <B24Button
         label="Сегодня"
         color="air-secondary-no-accent"

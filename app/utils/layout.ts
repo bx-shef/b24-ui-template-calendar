@@ -20,6 +20,7 @@ export interface PositionedEvent {
   height: number
   left: number
   width: number
+  group?: CalendarEvent[]
 }
 
 export interface AllDayPositionedEvent {
@@ -32,7 +33,7 @@ export interface AllDayPositionedEvent {
 // Cluster + column packing, the same approach Google Calendar uses: events
 // that transitively overlap form a cluster, each cluster splits into the
 // minimum number of columns
-export function layoutDay(events: CalendarEvent[], day: Date): PositionedEvent[] {
+export function layoutDay(events: CalendarEvent[], day: Date, maxColumns = Infinity): PositionedEvent[] {
   const dayStart = startOfDay(day)
 
   const items = events
@@ -64,6 +65,21 @@ export function layoutDay(events: CalendarEvent[], day: Date): PositionedEvent[]
 
       return index
     })
+
+    // Only collapse the connected interval that runs out of horizontal space.
+    // A draft must keep its own anchor while its form is open.
+    const first = cluster[0]
+    if (first && columns.length > maxColumns && !cluster.some(item => item.event.id === DRAFT_EVENT_ID)) {
+      positioned.push({
+        event: first.event,
+        group: cluster.map(item => item.event),
+        top: first.startMin * PX_PER_MINUTE,
+        height: (clusterEnd - first.startMin) * PX_PER_MINUTE,
+        left: 0,
+        width: 100
+      })
+      return
+    }
 
     for (const [index, item] of cluster.entries()) {
       positioned.push({

@@ -79,7 +79,7 @@ watch(pendingScroll, reveal)
   <B24Popover
     :open="!!anchored && open"
     :content="content"
-    :b24ui="{ content: 'p-2 w-74 max-sm:w-88 max-w-[calc(100vw-1rem)] max-h-[var(--reka-popover-content-available-height)] overflow-y-auto' }"
+    :b24ui="{ content: 'calendar-inspector p-2 w-74 max-sm:w-88 max-w-[calc(100vw-1rem)] max-h-[var(--reka-popover-content-available-height)] overflow-y-auto' }"
     @update:open="onUpdateOpen"
   >
     <template #anchor>
