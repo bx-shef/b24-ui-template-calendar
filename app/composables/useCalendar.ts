@@ -146,3 +146,5 @@ const _useCalendar = () => {
 }
 
 export const useCalendar = createAppComposable(_useCalendar)
+
+export const useCalendarClock = createAppComposable(() => useNow({ interval: 60_000 }))

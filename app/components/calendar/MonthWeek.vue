@@ -282,8 +282,8 @@ function label(day: Date): string {
 
       <B24Popover
         v-if="more"
-        :content="{ side: 'right' }"
-        :b24ui="{ content: 'flex flex-col gap-0.5 p-2 w-64' }"
+        :content="{ side: 'bottom', collisionPadding: 8 }"
+        :b24ui="{ content: 'flex flex-col gap-0.5 p-2 w-64 max-w-[calc(100vw-1rem)] max-h-(--reka-popover-content-available-height) overflow-y-auto' }"
       >
         <!-- Held open reads as held down, the same as the chips around it -->
         <template #default="{ open }">
@@ -291,7 +291,7 @@ function label(day: Date): string {
             color="air-secondary-no-accent"
             variant="ghost"
             size="xs"
-            class="self-start mx-0.5 px-1.5 py-0.5 justify-start text-muted font-normal"
+            class="self-start mx-0.5 max-sm:px-0.5 px-1.5 py-0.5 justify-start text-muted font-normal"
             :class="open && 'bg-elevated'"
             :style="{ gridColumn: index + 1, gridRow: more.slot + 2 }"
           >

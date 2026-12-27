@@ -1,0 +1,9 @@
+{
+  "name": "Календарь Битрикс24 UI",
+  "short_name": "Битрикс24 UI",
+  "lang": "ru",
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#ffffff",
+  "icons": [{ "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }]
+}

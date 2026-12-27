@@ -3,15 +3,15 @@ import { breakpointsTailwind } from '@vueuse/core'
 import { differenceInCalendarDays, isSameDay, isToday, isWeekend } from 'date-fns'
 
 const { date, range, go } = useCalendar()
-const { eventsForDay, eventsForDays, status } = useCalendarEvents()
-const { draftEvent, onGridPointerdown, onGridDblclick, registerHost } = useEventDraft()
+const { eventsForDay, eventsForDays, status, hiddenCalendars, calendars } = useCalendarEvents()
+const { createAtAnchor, draftEvent, onGridPointerdown, onGridDblclick, registerHost } = useEventDraft()
 const { movingId, preview } = useEventMove()
 
 // A grid the `+` button can draw on, so it knows it does not have to navigate
 // somewhere else first
 registerHost()
 
-const isSmallScreen = useBreakpoints(breakpointsTailwind).smaller('lg')
+const isSmallScreen = useBreakpoints(breakpointsTailwind).smaller('sm')
 // Only narrow after mount: the server always renders the full week, so the
 // hydrated DOM must match it
 const mounted = useMounted()
@@ -30,12 +30,12 @@ const days = computed(() => {
 })
 
 const gridStyle = computed(() => ({
-  gridTemplateColumns: `3.5rem repeat(${days.value.length}, minmax(0, 1fr))`
+  gridTemplateColumns: `4rem repeat(${days.value.length}, minmax(0, 1fr))`
 }))
 
 // Allow for the time gutter and reserve 80 px per visible event.
 const { width: gridWidth } = useElementSize(useTemplateRef('grid'))
-const maxColumns = computed(() => Math.max(1, Math.floor((gridWidth.value - 56) / days.value.length / 80)))
+const maxColumns = computed(() => Math.max(1, Math.floor((gridWidth.value - 64) / days.value.length / 80)))
 
 // The draft joins the events it is being drawn among, so the layout gives it
 // a real slot and the day reflows around it the way it would for a real one
@@ -103,7 +103,7 @@ const chromeOffset = computed(() => `calc(var(--ui-header-height) + 0.5rem + ${c
 // the browser does to the scroll offset when the viewport (the scroller is
 // the full `h-svh` layout height) already fits the whole day, the clearance
 // for the phone toolbar below it included
-const START_OFFSET = 7 * HOUR_HEIGHT
+const START_OFFSET = 7 * HOUR_HEIGHT - 14
 
 const startPull = computed(() => `calc(-1 * clamp(0px, ${START_OFFSET}px, ${24 * HOUR_HEIGHT}px + ${chromeOffset.value} + var(--toolbar-clearance, 0px) - 100svh))`)
 
@@ -156,14 +156,11 @@ onMounted(async () => {
     <B24ScrollArea
       ref="container"
       :style="{ scrollPaddingTop: chromeOffset }"
-      class="flex-1 z-0 snap-y snap-proximity [scrollbar-gutter:stable] [view-transition-name:calendar] max-lg:[--toolbar-clearance:5rem] scroll-pb-(--toolbar-clearance)"
+      class="flex-1 z-0 snap-y snap-proximity [scrollbar-gutter:stable] [view-transition-name:calendar]"
     >
-      <!-- Below `lg` the day runs on past the phone toolbar floating at the
-        bottom, so the last hour can scroll clear of it. The clearance is the
-        scroller's, so a draft scrolled into view stops above the toolbar too -->
       <div
         data-week-grid
-        class="grid pb-(--toolbar-clearance)"
+        class="grid"
         :style="{ ...gridStyle, paddingTop: chromeOffset, marginTop: mounted ? undefined : startPull }"
       >
         <div
@@ -173,7 +170,7 @@ onMounted(async () => {
           <span
             v-for="hour in hours"
             :key="hour"
-            class="absolute end-2 -translate-y-1/2 text-[11px] text-muted tabular-nums"
+            class="absolute end-2 mt-0.5 text-[11px] text-muted tabular-nums"
             :style="{ top: `${hour * HOUR_HEIGHT}px` }"
           >
             {{ formatHour(hour) }}
@@ -190,6 +187,14 @@ onMounted(async () => {
         />
       </div>
     </B24ScrollArea>
+    <div
+      v-if="status === 'success' && !allDayEvents.length && timedEvents.every(day => !day.length) && calendars.some(item => !hiddenCalendars.includes(item.id))"
+      class="flex items-center justify-center gap-2 text-sm py-1"
+      role="status"
+    >
+      Нет событий
+      <B24Button label="Запланировать" size="sm" @click="createAtAnchor()" />
+    </div>
 
     <!-- Outside the scroller like the month view's weekday bar: sitting
       inside it, the scroll area (a backdrop root, it carries a view
@@ -202,7 +207,7 @@ onMounted(async () => {
       painting full width, only the grids inside it are pulled in -->
     <div
       ref="chrome"
-      class="absolute top-[calc(var(--ui-header-height)+0.5rem)] inset-x-0 z-30 glass-material bg-(--glass-bg) border-b border-default overflow-hidden [scrollbar-gutter:stable] [view-transition-name:weekdays]"
+      class="absolute top-[calc(var(--ui-header-height)+0.5rem)] inset-x-0 z-30 bg-default border-b border-default overflow-hidden [scrollbar-gutter:stable] [view-transition-name:weekdays]"
     >
       <div
         class="grid"
@@ -235,7 +240,7 @@ onMounted(async () => {
         class="grid border-t border-calendar-day"
         :style="{ ...gridStyle, gridTemplateRows: `repeat(${allDayLanes}, ${ALL_DAY_LANE_HEIGHT}px)` }"
       >
-        <span class="row-span-full self-center text-[10px] text-muted text-end pe-2">
+        <span class="row-span-full self-center text-[11px] whitespace-nowrap text-muted text-center">
           весь день
         </span>
 

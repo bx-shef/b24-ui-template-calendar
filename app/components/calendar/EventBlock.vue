@@ -54,10 +54,13 @@ const previewTimes = computed(() => {
 })
 
 const compact = computed(() => props.positioned.height < 40)
+const mounted = useMounted()
+const now = useCalendarClock()
 </script>
 
 <template>
   <CalendarEventPopover
+    v-slot="{ open }"
     :event="event"
     :disabled="suppressed"
     :anchored="anchored"
@@ -65,12 +68,13 @@ const compact = computed(() => props.positioned.height < 40)
     <button
       type="button"
       data-event
+      :data-past="mounted && new Date(event.end) < now || undefined"
       class="absolute flex flex-col items-start overflow-hidden rounded-xs ps-2.5 pe-1 py-1 text-xs text-start transition-colors select-none touch-none focus-visible:outline-3"
       :class="[
-        eventBlockClasses[color],
-        eventOutlineClasses[color],
+        categoryClasses[color], 'calendar-card',
         dragging ? 'z-20' : 'z-5'
       ]"
+      :data-active="open || dragging || undefined"
       :style="style"
       :aria-label="`${event.title}, ${previewTimes}`"
       @click.stop
@@ -81,7 +85,7 @@ const compact = computed(() => props.positioned.height < 40)
     >
       <span
         class="absolute inset-s-1 inset-y-1 w-1 rounded-full"
-        :class="calendarDotClasses[color]"
+        :class="[categoryClasses[color], 'category-dot']"
       />
 
       <span class="w-full font-medium truncate">{{ event.title }}</span>

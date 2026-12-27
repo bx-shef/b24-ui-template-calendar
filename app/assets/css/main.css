@@ -75,7 +75,7 @@
   --ui-bg: var(--ui-color-bg-content-primary);
   --ui-bg-elevated: var(--ui-color-bg-content-secondary);
   --ui-primary: var(--ui-color-accent-main-primary);
-  --calendar-month-divider: color-mix(in srgb, var(--ui-color-base-1) 28%, transparent);
+  --calendar-month-divider: color-mix(in srgb, var(--ui-color-base-1) 38%, transparent);
   --ui-header-height: 3.5rem;
   /* Every `rounded-*` utility resolves to `calc(var(--ui-radius) * n)`, so this
      one value rounds every surface at once: `rounded-md` lands at 12px for the
@@ -100,7 +100,7 @@
   /* Saturday and Sunday, set a shade apart so the week reads at a glance. The
      glass bars over the grid wear it too, or the stripe would show through
      them blurred rather than run on through them */
-  --weekend-bg: rgb(0 0 0 / 0.025);
+  --weekend-bg: rgb(66 96 133 / 0.09);
 
   /* A control floating on the chrome as its own drop of glass, the way the
      iOS toolbar draws them. Lit along its top edge and set off by a soft
@@ -119,8 +119,7 @@
   --control-bg: rgb(255 255 255 / 0.06);
   --control-bg-hover: rgb(255 255 255 / 0.10);
 
-  /* Darker rather than lighter: white over the near-black page reads as gray */
-  --weekend-bg: rgb(0 0 0 / 0.12);
+  --weekend-bg: rgb(255 255 255 / 0.07);
 
   --glass-control-bg: rgb(255 255 255 / 0.08);
   --glass-control-bg-hover: rgb(255 255 255 / 0.14);
@@ -241,4 +240,62 @@ body { background-color: var(--ui-bg); color: var(--ui-color-base-1); }
   .calendar-inspector {
     max-height: calc(100dvh - 1rem) !important;
   }
+}
+
+.category-primary, .category-info { --category: #104777; }
+.category-success { --category: #0d5037; }
+.category-warning { --category: #6c3900; }
+.category-secondary { --category: #56358a; }
+.category-error { --category: #812b32; }
+.dark .category-primary, .dark .category-info { --category: #bce4ff; }
+.dark .category-success { --category: #acffce; }
+.dark .category-warning { --category: #ffdfa6; }
+.dark .category-secondary { --category: #ead3ff; }
+.dark .category-error { --category: #ffd0d4; }
+
+.category-dot, .calendar-filter [data-slot="indicator"] {
+  background: var(--category);
+  color: var(--ui-bg);
+}
+.calendar-filter [role="checkbox"], .calendar-filter [data-slot="indicator"] {
+  --tw-ring-color: var(--category);
+}
+.calendar-card {
+  background-color: color-mix(in srgb, var(--category) 33%, var(--ui-bg));
+  color: var(--category);
+}
+.dark .calendar-card {
+  background-color: color-mix(in srgb, var(--category) 30%, var(--ui-bg));
+}
+.calendar-card .tabular-nums { color: var(--ui-color-base-1); }
+.calendar-card[data-past] { border: 1px dashed currentColor; }
+.calendar-card:hover, .calendar-card[data-active] {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.calendar-card:focus-visible {
+  outline: 3px solid var(--ui-color-base-1);
+  outline-offset: -3px;
+}
+
+.view-switcher [data-slot="list"] {
+  gap: 2px;
+  border: 0;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--control-bg);
+}
+.view-switcher [data-slot="indicator"] { display: none; }
+.view-switcher [data-slot="trigger"] {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 9px;
+  color: var(--ui-color-base-1);
+}
+.view-switcher [data-slot="trigger"][aria-selected="true"] {
+  background-color: var(--ui-color-base-1);
+  color: var(--ui-bg);
+}
+@media (max-width: 639px) {
+  .view-switcher [data-slot="trigger"] { padding: 0 5px; font-size: 12px; }
 }

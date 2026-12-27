@@ -118,6 +118,11 @@ async function verifyWeek(page, width) {
   await page.waitForURL('**/week/2027-01-04')
   const group = page.getByRole('button', { name: /^Показать события: 7/ })
   await group.scrollIntoViewIfNeeded()
+  assert.equal(await page.locator('[data-day-column]').count(), width < 640 ? 3 : 7)
+  const tabs = page.getByRole('tab')
+  assert.equal(await tabs.count(), 4)
+  assert.ok(await tabs.evaluateAll(items => items.every(el => el.offsetWidth >= 36 && el.offsetHeight >= 36)))
+  assert.equal(await tabs.nth(1).getAttribute('aria-selected'), 'true')
   assert.match(await group.innerText(), /\+6/)
   await group.press('Enter')
   const last = page.getByRole('menuitem').filter({ hasText: 'Выезд 7' })
@@ -142,6 +147,19 @@ async function verifyWeek(page, width) {
   await done.click()
   await group.waitFor()
   await page.unroute('**/api/events?*')
+  if (width === 1440) {
+    for (const name of ['Монтажи', 'Личное', 'Проектирование']) {
+      await page.getByText(name, { exact: true }).filter({ visible: true }).first().click()
+      assert.equal(await page.getByRole('checkbox', { name, exact: true }).getAttribute('aria-checked'), 'false')
+    }
+    await page.getByRole('button', { name: 'Показать все' }).click()
+    await group.waitFor()
+  }
+  await tabs.nth(3).click()
+  const months = page.locator('[data-month]')
+  await months.first().waitFor()
+  assert.equal(await months.count(), 12)
+  assert.ok(await months.first().locator('a[href*="/day/"]').first().evaluate(el => el.offsetWidth >= 18))
 }
 
 async function verifyTouchInspector(browser, width) {

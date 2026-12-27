@@ -95,12 +95,10 @@ watch(pendingScroll, reveal)
         class="select-none transition-colors"
         :class="[
           variant === 'block'
-            ? [eventBlockClasses[color], 'absolute z-20 flex flex-col items-start overflow-hidden rounded-xs px-3 py-1 text-xs text-start']
+            ? [[categoryClasses[color], 'calendar-card'], 'absolute z-20 flex flex-col items-start overflow-hidden rounded-xs px-3 py-1 text-xs text-start']
             : [
               'flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs',
-              draft!.allDay
-                ? eventBlockClasses[color]
-                : ['text-default data-active:bg-(--control-bg)', eventChipCompactClasses[color]]
+              categoryClasses[color], 'calendar-card'
             ],
           continuesBefore && 'rounded-s-none max-sm:rounded-s-none',
           continuesAfter && 'rounded-e-none max-sm:rounded-e-none'
@@ -110,11 +108,11 @@ watch(pendingScroll, reveal)
         <span
           v-if="variant === 'block'"
           class="absolute inset-s-1 inset-y-1 w-1 rounded-full"
-          :class="calendarDotClasses[color]"
+          :class="[categoryClasses[color], 'category-dot']"
         />
         <span
           v-else-if="draft!.allDay"
-          :class="calendarDotClasses[color]"
+          :class="[categoryClasses[color], 'category-dot']"
           class="rounded-full flex items-center justify-center p-0.5 -mx-0.75"
         >
           <B24Icon
@@ -125,7 +123,7 @@ watch(pendingScroll, reveal)
         <span
           v-else
           class="max-lg:hidden size-2 shrink-0 rounded-full"
-          :class="calendarDotClasses[color]"
+          :class="[categoryClasses[color], 'category-dot']"
         />
 
         <!-- Fading out on a phone like the chip it stands in for -->

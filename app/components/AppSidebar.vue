@@ -27,7 +27,7 @@ watch([() => route.fullPath, () => !!draft.value, isSearchOpen], () => {
   <B24Sidebar
     v-model:open="isSidebarOpen"
     variant="floating"
-    :menu="{ inset: true, transition: false }"
+    :menu="{ inset: true, transition: false, b24ui: { overlay: 'dark:bg-none dark:bg-black/65' } }"
     :b24ui="{ container: 'p-2 pe-px border-0', body: 'pt-1' }"
   >
     <template #header="{ close }">
