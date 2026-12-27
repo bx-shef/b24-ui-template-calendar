@@ -1,5 +1,7 @@
 # Calendar · Битрикс24 UI
 
+Шаблон календаря на Nuxt и Битрикс24 UI для мебельной мастерской. Диспетчер может планировать замеры и монтажи, переносить выезды и находить события бригады.
+
 [![Calendar — готовый шаблон приложения](screenshots/readme-cover.webp)](https://calendar.templates.bx-shef.by/)
 
 ![Nuxt](https://img.shields.io/badge/Nuxt-TypeScript-4B3CD0) ![Node.js](https://img.shields.io/badge/Node.js-24-4B3CD0) [![MIT](https://img.shields.io/badge/license-MIT-4B3CD0)](LICENSE)

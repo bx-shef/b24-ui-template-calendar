@@ -5,7 +5,7 @@ const items = computed(() => [
   { label: 'Календари', type: 'label' as const },
   ...calendars.value.map(calendar => ({
     label: calendar.name,
-    color: calendarComponentColor(calendar.color),
+    category: categoryClasses[calendar.color],
     value: calendar.id,
     slot: 'calendar' as const,
     // Rendered as a `div` since the link defaults to a `button`, which cannot
@@ -22,10 +22,11 @@ const items = computed(() => [
   >
     <template #calendar="{ item }">
       <B24Checkbox
+        variant="list"
         :label="item.label"
-        :color="item.color"
+        :class="item.category"
         :model-value="!hiddenCalendars.includes(item.value!)"
-        class="w-full"
+        class="calendar-filter w-full"
         @update:model-value="toggleCalendar(item.value!)"
       />
     </template>

@@ -251,7 +251,7 @@ watch(
               <template #leading>
                 <span
                   class="block size-2 m-1 rounded-full"
-                  :class="calendarDotClasses[color]"
+                  :class="[categoryClasses[color], 'category-dot']"
                 />
               </template>
             </B24Select>

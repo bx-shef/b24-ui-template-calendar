@@ -10,7 +10,6 @@ export default defineAppConfig({
     contextMenu: { slots: { content: overlaySurface } },
     dropdownMenu: { slots: { content: overlaySurface } },
     sidebar: { slots: { inner: surface, body: 'p-2 gap-2', footer: 'p-2 border-t border-default flex flex-wrap gap-1' } },
-    modal: { slots: { content: overlaySurface } },
-    tabs: { slots: { trigger: 'w-full rounded-full', list: 'rounded-full', indicator: 'rounded-full' } }
+    modal: { slots: { content: overlaySurface } }
   }
 })

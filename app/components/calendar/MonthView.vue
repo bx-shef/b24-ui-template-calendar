@@ -17,7 +17,7 @@ const LABEL_LIFT = 12
 // the weekday bar (h-10, the height of the week view's own day header) the
 // grid rests under via the virtualizer's `paddingStart`
 const HEADER_PADDING = 8
-const HEADER_HEIGHT = 64
+const HEADER_HEIGHT = 56
 // Its bottom border is inside that height, so the band the title centers in
 // is a pixel shorter than the header is
 const HEADER_BORDER = 1
@@ -413,7 +413,7 @@ onUnmounted(() => {
       view transition to keep blurring it. Its columns are the week rows': the
       grid scrolls and is a scrollbar narrower, so the band reserves that same
       gutter, or the weekdays drift right of the days below them -->
-    <div class="absolute top-[calc(var(--ui-header-height)+0.5rem)] inset-x-0 z-30 h-10 grid grid-cols-7 glass-material bg-(--glass-bg) border-b border-default overflow-hidden [scrollbar-gutter:stable] [view-transition-name:weekdays]">
+    <div class="absolute top-[calc(var(--ui-header-height)+0.5rem)] inset-x-0 z-30 h-10 grid grid-cols-7 bg-default border-b border-default overflow-hidden [scrollbar-gutter:stable] [view-transition-name:weekdays]">
       <span
         v-for="(weekday, index) in weekdays"
         :key="weekday"

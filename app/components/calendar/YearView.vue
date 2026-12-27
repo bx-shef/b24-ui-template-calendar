@@ -40,11 +40,7 @@ onMounted(() => {
   <B24ScrollArea
     class="flex-1 [view-transition-name:calendar] scroll-pt-[calc(var(--ui-header-height)+1.5rem)]"
   >
-    <!-- Three months across on a phone the way iOS lays them out, small enough
-      that the year fits about one screen, the days giving up a little of
-      their size where a column cannot fit them whole. The bottom padding
-      clears the phone toolbar -->
-    <div class="grid grid-cols-3 xl:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-6 sm:gap-y-8 px-4 lg:px-6 pt-[calc(var(--ui-header-height)+1.5rem)] pb-24 lg:pb-8">
+    <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-6 sm:gap-y-8 px-4 lg:px-6 pt-[calc(var(--ui-header-height)+1.5rem)] pb-8">
       <section
         v-for="month in months"
         ref="sections"
@@ -80,7 +76,7 @@ onMounted(() => {
               :to="pathFor(toCalendarDate(day), 'day')"
               :prefetch="false"
               :aria-label="formatFullDate(day)"
-              class="inline-flex items-center justify-center w-full max-sm:max-w-4 aspect-square sm:size-6 text-[9px] sm:text-xs tabular-nums rounded-full transition-colors focus-visible:outline-3"
+              class="inline-flex items-center justify-center w-full max-sm:max-w-6 aspect-square sm:size-6 text-xs tabular-nums rounded-full transition-colors focus-visible:outline-3"
               :class="isToday(day)
                 ? 'font-semibold calendar-today outline-primary/25 active:scale-95'
                 : [isWeekend(day) ? 'text-muted' : 'text-default', 'hover:bg-(--control-bg) active:bg-(--control-bg) outline-inverted/25']"
@@ -89,7 +85,7 @@ onMounted(() => {
             </NuxtLink>
             <span
               v-else
-              class="w-full max-sm:max-w-4 aspect-square sm:size-6"
+              class="w-full max-sm:max-w-6 aspect-square sm:size-6"
             />
           </template>
         </div>

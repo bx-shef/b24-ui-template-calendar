@@ -28,7 +28,8 @@ definePageMeta({
 })
 
 const { view, date, title, monthLabelsVisible, prevDate, nextDate, pathFor, setDirection, isSidebarOpen } = useCalendar()
-const { online, queue } = useCalendarEvents()
+const { online, queue, calendars, hiddenCalendars } = useCalendarEvents()
+const allHidden = computed(() => calendars.value.length > 0 && calendars.value.every(item => hiddenCalendars.value.includes(item.id)))
 
 const pickerOpen = ref(false)
 const views = [
@@ -56,15 +57,7 @@ function onViewChange(value: string | number) {
     <!-- Floating over the views so their content scrolls behind the blur, its
       own view transition name keeps it above the sliding grid snapshot (which
       is lifted into the transition overlay, out of reach of the blur) -->
-    <header class="absolute top-0 pt-2 inset-x-0 z-10 flex items-center gap-2 sm:gap-4 h-[calc(var(--ui-header-height)+0.5rem)] px-4 border-b border-default glass-material [view-transition-name:header]">
-      <!-- The tint rides its own layer so it can run solid at the top and
-        dissolve towards the grid instead of ending on a line. Solid up there
-        because rows scrolled past the viewport stop being sampled by the
-        filter, and anything less than opaque shows their remains clipping
-        mid-band. The blur itself stays uniform: masking it away anywhere
-        just uncovers sharp content -->
-      <div class="pointer-events-none absolute inset-0 -z-10 bg-(--glass-bg) bg-linear-to-b from-default from-40% to-transparent" />
-
+    <header class="absolute top-0 pt-2 inset-x-0 z-10 flex items-center gap-2 sm:gap-4 h-[calc(var(--ui-header-height)+0.5rem)] px-4 border-b border-default bg-default [view-transition-name:header]">
       <!-- Its own gap rather than the header's, so the title starts at the
         same spot at every width the menu button shows at and the month view
         has a single offset to dock its labels on -->
@@ -118,33 +111,23 @@ function onViewChange(value: string | number) {
         </h1>
       </div>
 
-      <!-- Down to the initial below `sm`, where the header cannot spare the
-        width for the labels, each in a 24px circle with the track hugging
-        them. On a touch screen the track pads out to stand as tall as the
-        buttons beside it -->
       <B24Tabs
         :items="views"
         :content="false"
         :model-value="view"
-        color="air-secondary-no-accent"
         size="sm"
-        class="mx-auto sm:w-52 sm:pointer-coarse:w-56 lg:w-60"
-        :b24ui="{
-          list: 'max-sm:pointer-coarse:p-1.5',
-          indicator: 'max-sm:pointer-coarse:inset-y-1.5',
-          trigger: 'p-1 lg:p-1.5 max-sm:size-6 max-sm:p-0 max-sm:grow-0 max-sm:justify-center'
-        }"
+        class="view-switcher shrink-0"
         @update:model-value="onViewChange"
       >
         <template #default="{ item }">
-          <span aria-hidden="true" class="sm:hidden">{{ item.label.charAt(0) }}</span>
-          <span class="max-sm:sr-only">{{ item.label }}</span>
+          <span class="sm:hidden">{{ item.value === 'week' ? '3 дня' : item.value === 'month' ? 'Мес.' : item.label }}</span>
+          <span class="hidden sm:inline">{{ item.label }}</span>
         </template>
       </B24Tabs>
 
       <!-- Only the title grows below `md`, so the switcher and the controls
         stay together on the end rather than drifting apart -->
-      <div class="flex items-center gap-2 md:flex-1 justify-end">
+      <div class="hidden sm:flex items-center gap-2 md:flex-1 justify-end">
         <B24Tooltip
           v-if="!online"
           text="Изменения синхронизируются при подключении"
@@ -209,28 +192,48 @@ function onViewChange(value: string | number) {
       <CalendarWeekView v-else />
     </div>
 
-    <p class="shrink-0 py-1 px-2 text-center text-xs text-muted">
-      Демо. Изменения видны только вам и хранятся до суток.
-    </p>
+    <div
+      v-if="allHidden && view !== 'year'"
+      role="status"
+      class="flex flex-wrap justify-center items-center gap-2 text-sm py-1"
+    >
+      Календари скрыты
+      <B24Button label="Показать все" size="sm" @click="hiddenCalendars = []" />
+    </div>
 
-    <!-- The phone toolbar, down where the thumb is, the way iOS keeps Today
-      and its actions. Today stands in for the header one that has no room
-      below `sm`, and `+` for the sidebar one that is a menu away below `lg`.
-      These float over the grid itself, so they carry the blur the header
-      buttons borrow from the header -->
-    <div class="lg:hidden absolute inset-x-4 bottom-[calc(3rem+env(safe-area-inset-bottom))] z-20 flex items-center justify-between pointer-events-none *:pointer-events-auto">
+    <div class="lg:hidden shrink-0 flex items-center gap-2 px-3 pt-1 border-t border-default">
+      <B24Button
+        aria-label="Назад"
+        icon="i-bx24-outline-chevron-left-l"
+        class="sm:hidden min-h-9 min-w-9"
+        color="air-secondary-no-accent"
+        :to="pathFor(prevDate)"
+        @click="setDirection('left')"
+      />
       <B24Button
         label="Сегодня"
         color="air-secondary-no-accent"
         variant="soft"
         size="sm"
-        class="sm:hidden glass-material"
+        class="sm:hidden min-h-9"
         :to="pathFor(todayDate())"
       />
 
+      <B24Button
+        aria-label="Вперёд"
+        icon="i-bx24-outline-chevron-right-l"
+        class="sm:hidden min-h-9 min-w-9"
+        color="air-secondary-no-accent"
+        :to="pathFor(nextDate)"
+        @click="setDirection('right')"
+      />
+      <span v-if="!online" class="sm:hidden text-xs">Без сети</span>
       <div class="ms-auto">
         <NewEventMenu floating />
       </div>
     </div>
+    <p class="shrink-0 py-1 px-2 text-center text-xs text-muted">
+      Демо. Изменения видны только вам и хранятся до суток.
+    </p>
   </div>
 </template>

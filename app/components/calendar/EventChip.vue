@@ -17,6 +17,8 @@ const color = computed(() => calendar.value?.color ?? 'primary')
 
 // Held open or in flight, the chip wears the shade the pointer gives it
 const moving = computed(() => movingId.value === props.event.id)
+const mounted = useMounted()
+const now = useCalendarClock()
 </script>
 
 <template>
@@ -30,13 +32,9 @@ const moving = computed(() => movingId.value === props.event.id)
       v-bind="$attrs"
       type="button"
       data-event
-      class="select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:outline-3"
-      :class="[
-        eventOutlineClasses[color],
-        event.allDay
-          ? eventBlockClasses[color]
-          : ['text-default hover:bg-(--control-bg) data-active:bg-(--control-bg)', eventChipCompactClasses[color]]
-      ]"
+      :data-past="mounted && new Date(event.end) < now || undefined"
+      class="calendar-card select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:outline-3"
+      :class="categoryClasses[color]"
       :data-active="open || moving || undefined"
       :aria-label="event.allDay ? event.title : `${event.title}, ${formatTime(new Date(event.start))}`"
       @click.stop
@@ -44,7 +42,7 @@ const moving = computed(() => movingId.value === props.event.id)
     >
       <span
         v-if="event.allDay"
-        :class="calendarDotClasses[color]"
+        :class="[categoryClasses[color], 'category-dot']"
         class="rounded-full flex items-center justify-center p-0.5 -mx-0.75"
       >
         <B24Icon
@@ -54,8 +52,8 @@ const moving = computed(() => movingId.value === props.event.id)
       </span>
       <span
         v-else
-        class="max-lg:hidden size-2 shrink-0 rounded-full"
-        :class="calendarDotClasses[color]"
+        class="size-2 shrink-0 rounded-full"
+        :class="[categoryClasses[color], 'category-dot']"
       />
 
       <!-- A phone cell fits a handful of letters, and an ellipsis would spend
