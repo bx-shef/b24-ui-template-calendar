@@ -286,8 +286,8 @@ body { background-color: var(--ui-bg); color: var(--ui-color-base-1); }
 }
 .view-switcher [data-slot="indicator"] { display: none; }
 .view-switcher [data-slot="trigger"] {
-  min-width: 36px;
-  height: 36px;
+  min-width: 40px;
+  height: 40px;
   padding: 0 8px;
   border-radius: 9px;
   color: var(--ui-color-base-1);
