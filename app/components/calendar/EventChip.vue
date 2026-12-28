@@ -67,7 +67,7 @@ const now = useCalendarClock()
         data-time
         class="ms-auto shrink-0 text-muted tabular-nums text-[11px]"
       >
-        {{ formatTime(new Date(event.start)) }}
+        {{ ' ' + formatTime(new Date(event.start)) }}
       </span>
     </button>
   </CalendarEventPopover>
