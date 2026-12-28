@@ -79,7 +79,7 @@ onMounted(() => {
               class="inline-flex items-center justify-center w-full max-sm:max-w-6 aspect-square sm:size-6 text-xs tabular-nums rounded-full transition-colors focus-visible:outline-3"
               :class="isToday(day)
                 ? 'font-semibold calendar-today outline-primary/25 active:scale-95'
-                : [isWeekend(day) ? 'text-muted' : 'text-default', 'hover:bg-(--control-bg) active:bg-(--control-bg) outline-inverted/25']"
+                : [isWeekend(day) ? 'calendar-day-muted' : 'text-default', 'hover:bg-(--control-bg) active:bg-(--control-bg) outline-inverted/25']"
             >
               {{ day.getDate() }}
             </NuxtLink>

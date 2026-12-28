@@ -36,7 +36,7 @@ const now = useCalendarClock()
       class="calendar-card select-none flex items-center gap-1.5 min-w-0 rounded-full px-1.5 py-0.5 max-sm:rounded-sm max-sm:px-1 text-xs text-start transition-colors focus-visible:outline-3"
       :class="categoryClasses[color]"
       :data-active="open || moving || undefined"
-      :aria-label="event.allDay ? event.title : `${event.title}, ${formatTime(new Date(event.start))}`"
+      :aria-label="event.allDay ? event.title : `${event.title} ${formatTime(new Date(event.start))}`"
       @click.stop
       @pointerdown="onPointerdown($event, event)"
     >

@@ -33,7 +33,7 @@ watch([() => route.fullPath, () => !!draft.value, isSearchOpen], () => {
     <template #header="{ close }">
       <NuxtLink
         to="/"
-        aria-label="Главная"
+        aria-label="Календарь — Главная"
         class="flex items-end gap-0.5 text-highlighted outline-primary/25 focus-visible:outline-3 rounded-md"
       >
         <AppLogo class="h-8 w-auto shrink-0" />
