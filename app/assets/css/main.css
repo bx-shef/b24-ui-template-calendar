@@ -299,3 +299,6 @@ body { background-color: var(--ui-bg); color: var(--ui-color-base-1); }
 @media (max-width: 639px) {
   .view-switcher [data-slot="trigger"] { padding: 0 5px; font-size: 12px; }
 }
+
+main a[href^="/day/"]:not([aria-current]),
+aside [data-slot="linkLabel"] { color: var(--ui-color-base-1); }
