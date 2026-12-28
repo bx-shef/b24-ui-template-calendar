@@ -6,7 +6,7 @@
 
 Планировщик событий. Выберите дату и откройте вид дня. Переключитесь на месяц и вернитесь к выбранному дню. Нажмите «Новое событие», введите название и закройте окно клавишей Escape. Сетка должна сохранить дату без создания события. Создание и удаление проверяйте только локально.
 
-[Публичное демо](https://calendar.templates.bx-shef.by/) · [Браузерная проверка](../tests/browser.cjs)
+[Оригинал Nuxt UI для сравнения](https://github.com/nuxt-ui-templates/calendar/tree/f6ecdc9d7df0179585b07de8b133932e055160c3) · [Публичное демо](https://calendar.templates.bx-shef.by/) · [Браузерная проверка](../tests/browser.cjs)
 
 ## Архитектура и зависимости
 
@@ -34,7 +34,7 @@ npm run build
 
 Создайте ветку от актуальной `main`. Следуйте [правилам проекта](../AGENTS.md), приложите результаты проверки к PR. После ревью и успешного CI изменения попадают в `main`.
 
-[Template images](https://github.com/bx-shef/b24-ui/actions/workflows/template-images.yml) собирает демо из `main` по [каталогу](https://github.com/bx-shef/b24-ui/blob/main/docs/content/templates.yml). В [манифесте стенда](https://calendar.templates.bx-shef.by/template-build.json) сравните `sourceSha` с [последним коммитом](https://github.com/bx-shef/b24-ui-template-calendar/commits/main/). Поле `runId` указывает на запуск сборки в b24-ui. При расхождении проверьте [порядок выкладки](https://github.com/bx-shef/b24-ui/blob/main/deploy/templates/README.md). Обновлять SHA вручную не требуется.
+[Template images](https://github.com/bx-shef/b24-ui/actions/workflows/template-images.yml) собирает демо из `main` по [каталогу](https://github.com/bx-shef/b24-ui/blob/main/docs/content/templates.yml). Сборка заменяет [локальную заготовку](../template-build.json). В [манифесте стенда](https://calendar.templates.bx-shef.by/template-build.json) сравните `sourceSha` с [последним коммитом](https://github.com/bx-shef/b24-ui-template-calendar/commits/main/). Поле `runId` указывает на запуск сборки в b24-ui. При расхождении проверьте [порядок выкладки](https://github.com/bx-shef/b24-ui/blob/main/deploy/templates/README.md). Обновлять SHA вручную не требуется.
 
 ## Открытые задачи
 
