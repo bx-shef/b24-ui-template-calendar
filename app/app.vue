@@ -49,7 +49,7 @@ const period = computed(() => {
   return `${label} · ${day}.${month}.${year}`
 })
 const title = computed(() => `${period.value} · Календарь монтажной бригады`)
-const description = computed(() => `${period.value}. Планируйте замеры, монтажи и выезды бригады в календаре на Битрикс24 UI.`)
+const description = computed(() => `${period.value}. Планируйте замеры, монтажи и выезды бригады в календаре на Bitrix24 UI.`)
 
 useSeoMeta({
   title,
