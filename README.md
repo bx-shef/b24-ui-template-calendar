@@ -2,6 +2,8 @@
 
 # Calendar · Bitrix24 UI
 
+[![Поддерживается деплой в Битрикс24 Вайбкод](https://img.shields.io/badge/%D0%91%D0%B8%D1%82%D1%80%D0%B8%D0%BA%D1%8124-%D0%92%D0%B0%D0%B9%D0%B1%D0%BA%D0%BE%D0%B4-147D93)](docs/VIBECODE.md#github-actions)
+
 Шаблон календаря на Nuxt и Bitrix24 UI для мебельной мастерской. Диспетчер может планировать замеры и монтажи, переносить выезды и находить события бригады.
 
 [![Calendar — готовый шаблон приложения](screenshots/readme-cover.webp)](https://calendar.templates.bx-shef.by/)
@@ -52,3 +54,11 @@ node .output/server/index.mjs
 Демо публикуется Docker-процессом семейства из проверенной ветки `main`. Пункт «О шаблоне» показывает ссылку на сборку. [Инструкция по публикации](https://github.com/bx-shef/b24-ui/tree/main/deploy/templates)
 
 [Все шаблоны](https://b24-ui.bx-shef.by/templates/) · [Dashboard](https://dashboard.templates.bx-shef.by/) · [Editor](https://editor.templates.bx-shef.by/) · [Библиотека UI](https://b24-ui.bx-shef.by/) · [JS SDK](https://b24-js-sdk.bx-shef.by/) · [Иконки](https://b24-icons.bx-shef.by/) · [Календарь Битрикс24](https://www.bitrix24.ru/features/company/calendar/)
+
+## Развёртывание
+
+### Битрикс24 Вайбкод
+
+1. [Настройте доступ к серверу](docs/VIBECODE.md#github-actions) один раз.
+2. В GitHub откройте **Actions → Вайбкод → Run workflow** и выберите `main`.
+3. После успешного запуска откройте приложение в кабинете Вайбкода.

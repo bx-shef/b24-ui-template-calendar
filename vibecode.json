@@ -1,0 +1,8 @@
+{
+  "nitro": {
+    "runtime": "node24",
+    "directory": ".output",
+    "healthPath": "/api/health",
+    "start": "node server/index.mjs"
+  }
+}
