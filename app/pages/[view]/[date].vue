@@ -50,7 +50,7 @@ function onViewChange(value: string | number) {
 </script>
 
 <template>
-  <div
+  <main
     class="relative flex-1 flex flex-col overflow-hidden -z-1"
     :style="headingWidth ? { '--heading-width': `${headingWidth}px` } : undefined"
   >
@@ -235,5 +235,5 @@ function onViewChange(value: string | number) {
     <p class="shrink-0 py-1 px-2 text-center text-xs text-muted">
       Демо. Изменения видны только вам и хранятся до суток.
     </p>
-  </div>
+  </main>
 </template>
